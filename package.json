@@ -17,7 +17,10 @@
     "format": "prettier --write .",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:seed": "tsx src/db/seed.ts"
+    "db:seed": "tsx src/db/seed.ts",
+    "sim:on": "tsx scripts/simulate.ts on",
+    "sim:off": "tsx scripts/simulate.ts off",
+    "sim:status": "tsx scripts/simulate.ts status"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -271,6 +271,26 @@ export const locationPoints = pgTable(
   (t) => [index("location_points_employee_at_idx").on(t.employeeId, t.at)],
 );
 
+/**
+ * Общее место для положений: последняя известная точка каждого сотрудника.
+ * Сюда пишут имитация, датчики в офисе и телефоны. space = "office" — x, y в долях плана (0…1);
+ * space = "city" — lat, lng. Точки вне рабочего дня и вне нужного статуса сервер отбрасывает.
+ */
+export const livePositions = pgTable("live_positions", {
+  employeeId: uuid("employee_id")
+    .primaryKey()
+    .references(() => employees.id, { onDelete: "cascade" }),
+  space: text("space").$type<"office" | "city">().notNull(),
+  x: doublePrecision("x"),
+  y: doublePrecision("y"),
+  lat: doublePrecision("lat"),
+  lng: doublePrecision("lng"),
+  /** Кто прислал: simulation, phone, sensor. */
+  source: text("source").notNull(),
+  accuracyM: real("accuracy_m"),
+  at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const auditLog = pgTable("audit_log", {
   id: id(),
   userId: text("user_id").references(() => user.id),

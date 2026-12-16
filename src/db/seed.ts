@@ -24,6 +24,7 @@ async function main() {
 
   // Очистка (порядок важен из-за внешних ключей).
   for (const table of [
+    s.livePositions,
     s.locationPoints,
     s.attendanceEvents,
     s.workDays,

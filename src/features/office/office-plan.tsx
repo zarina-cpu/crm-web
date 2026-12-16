@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "@/i18n/navigation";
 import { type ExitReason, STATUSES, type Status } from "@/lib/attendance";
+import { LiveDots } from "@/features/positions/live-dots";
 import { cn } from "@/lib/utils";
 import {
   addPlace,
@@ -391,6 +392,8 @@ export function OfficePlan({
                   </button>
                 );
               })}
+
+              <LiveDots />
             </div>
           )}
         </div>

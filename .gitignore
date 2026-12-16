@@ -49,3 +49,7 @@ next-env.d.ts
 # результаты Playwright
 /test-results/
 /playwright-report/
+
+# имитация движения (процесс и журнал)
+/.sim.pid
+/.sim.log

@@ -280,7 +280,8 @@
       "unknown": "Saqlab boʻlmadi, qayta urinib koʻring",
       "uploadType": "PNG, JPEG yoki WebP rasm kerak",
       "uploadSize": "Fayl juda katta: 5 MB gacha"
-    }
+    },
+    "liveDot": "Hozir: {name}"
   },
   "map": {
     "title": "Xarita",
@@ -288,7 +289,8 @@
     "office": "Ofis",
     "loading": "Xarita yuklanmoqda…",
     "attribution": "Xarita: OpenFreeMap, maʼlumotlar © OpenStreetMap",
-    "empty": "Hozir ofisdan tashqarida hech kim yoʻq"
+    "empty": "Hozir ofisdan tashqarida hech kim yoʻq",
+    "live": "Har 3 soniyada yangilanadi"
   },
   "reports": {
     "title": "Hisobotlar",
