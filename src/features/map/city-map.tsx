@@ -2,11 +2,11 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import * as maplibregl from "maplibre-gl";
-import { useLocale, useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 import { statusColor } from "@/components/status-badge";
-import { employees, pick, requestById } from "@/data/demo";
+import type { ExitReason } from "@/lib/attendance";
 import { DEFAULT_OFFICE } from "@/lib/office-settings";
 
 /** Бесплатные стили OpenFreeMap: без регистрации и без ключей. */
@@ -21,9 +21,11 @@ maplibregl.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-export function CityMap() {
+export type MapMarker = { id: string; name: string; reason: ExitReason | null; lat: number; lng: number; at: string };
+
+export function CityMap({ markers }: { markers: MapMarker[] }) {
   const t = useTranslations();
-  const locale = useLocale();
+  const format = useFormatter();
   const { resolvedTheme } = useTheme();
   const container = useRef<HTMLDivElement>(null);
 
@@ -47,33 +49,30 @@ export function CityMap() {
       .setPopup(new maplibregl.Popup({ offset: 20 }).setText(t("map.office")))
       .addTo(map);
 
-    for (const e of employees) {
-      if (e.status !== "out" || !e.location) continue;
-      const name = pick(e.name, locale);
+    for (const m of markers) {
       const el = document.createElement("button");
       el.type = "button";
       el.className = "map-marker";
       el.style.background = statusColor.out;
-      el.textContent = name
+      el.textContent = m.name
         .split(" ")
         .map((p) => p[0])
         .join("");
-      el.setAttribute("aria-label", name);
+      el.setAttribute("aria-label", m.name);
 
-      const request = requestById(e.requestId);
-      const reason = t(`reason.${e.reason!}`) + (request ? ` · #${request.number}` : "");
-      const html = `<strong>${escape(name)}</strong><br>${escape(reason)}<br><small>${escape(
-        t("common.updated", { time: e.location.at }),
+      const time = format.dateTime(new Date(m.at), { hour: "2-digit", minute: "2-digit" });
+      const html = `<strong>${escape(m.name)}</strong><br>${escape(m.reason ? t(`reason.${m.reason}`) : "")}<br><small>${escape(
+        t("common.updated", { time }),
       )}</small>`;
 
       new maplibregl.Marker({ element: el })
-        .setLngLat([e.location.lng, e.location.lat])
+        .setLngLat([m.lng, m.lat])
         .setPopup(new maplibregl.Popup({ offset: 22 }).setHTML(html))
         .addTo(map);
     }
 
     return () => map.remove();
-  }, [locale, resolvedTheme, t]);
+  }, [format, markers, resolvedTheme, t]);
 
   return <div ref={container} className="h-[65vh] min-h-96 w-full overflow-hidden rounded-3xl text-black" />;
 }

@@ -1,108 +1,120 @@
 /**
- * Заполняет базу вымышленными демо-данными из src/data/demo.ts.
- * Запуск: npm run db:seed (нужен DATABASE_URL в .env.local).
+ * Заполняет базу вымышленными данными: 1 админ, 5 сотрудников, места, отделы, клиенты, заявки.
+ * Пароли берутся из .env.local (SEED_ADMIN_PASSWORD, SEED_EMPLOYEE_PASSWORD) и сохраняются только как хеш.
+ * Запуск: npm run db:seed. ВНИМАНИЕ: очищает все таблицы.
  */
 import { config } from "dotenv";
 
 config({ path: ".env.local" });
 
 async function main() {
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+  const employeePassword = process.env.SEED_EMPLOYEE_PASSWORD;
+  if (!adminPassword || !employeePassword || adminPassword.length < 8 || employeePassword.length < 8) {
+    throw new Error("Задайте SEED_ADMIN_PASSWORD и SEED_EMPLOYEE_PASSWORD (не короче 8 символов) в .env.local");
+  }
+
   const { getDb } = await import("./index");
   const s = await import("./schema");
   const demo = await import("../data/demo");
   const { DEFAULT_OFFICE } = await import("../lib/office-settings");
+  const { createEmployee } = await import("../features/employees/service");
+  const { eq } = await import("drizzle-orm");
   const db = getDb();
 
-  await db.transaction(async (tx) => {
-    await tx.delete(s.locationPoints);
-    await tx.delete(s.attendanceEvents);
-    await tx.delete(s.workDays);
-    await tx.delete(s.requests);
-    await tx.delete(s.clients);
-    await tx.delete(s.users);
-    await tx.delete(s.employees);
-    await tx.delete(s.workplaces);
-    await tx.delete(s.departments);
-    await tx.delete(s.office);
+  // Очистка (порядок важен из-за внешних ключей).
+  for (const table of [
+    s.locationPoints,
+    s.attendanceEvents,
+    s.workDays,
+    s.auditLog,
+    s.requests,
+    s.clients,
+    s.session,
+    s.account,
+    s.verification,
+    s.user,
+    s.employees,
+    s.workplaces,
+    s.departments,
+    s.office,
+    s.agentTokens,
+  ]) {
+    await db.delete(table);
+  }
 
-    await tx.insert(s.office).values({
-      name: "Офис веб-студии (демо)",
-      address: "Ташкент, ул. Демонстрационная, 1",
-      lat: DEFAULT_OFFICE.center.lat,
-      lng: DEFAULT_OFFICE.center.lng,
-    });
-
-    const deps = await tx
-      .insert(s.departments)
-      .values(Object.values(demo.departmentName).map((n) => ({ nameRu: n.ru, nameUz: n.uz })))
-      .returning();
-    const depId = Object.fromEntries(Object.keys(demo.departmentName).map((key, i) => [key, deps[i].id]));
-
-    const places = await tx
-      .insert(s.workplaces)
-      .values(demo.workplaces.map((w) => ({ code: w.code, zone: w.zone, x: w.x, y: w.y, width: w.w, height: w.h })))
-      .returning();
-    const placeId = Object.fromEntries(places.map((p) => [p.code, p.id]));
-
-    const emps = await tx
-      .insert(s.employees)
-      .values(
-        demo.employees.map((e) => {
-          const [firstName, lastName] = e.name.ru.split(" ");
-          return {
-            firstName,
-            lastName,
-            position: e.position.ru,
-            departmentId: depId[e.department],
-            phone: e.phone,
-            email: e.email,
-            workplaceId: e.workplace ? placeId[e.workplace] : null,
-          };
-        }),
-      )
-      .returning();
-    const empId = Object.fromEntries(demo.employees.map((e, i) => [e.id, emps[i].id]));
-
-    // Учётные записи без паролей: пароли задаются при подключении входа.
-    await tx.insert(s.users).values(
-      demo.employees.map((e, i) => ({
-        login: e.email,
-        role: i === 3 ? ("admin" as const) : ("employee" as const),
-        employeeId: empId[e.id],
-      })),
-    );
-
-    const cls = await tx
-      .insert(s.clients)
-      .values(
-        demo.clients.map((c) => ({
-          name: c.name,
-          contactPerson: c.contact.ru,
-          phone: c.phone,
-          address: c.address.ru,
-          lat: c.lat,
-          lng: c.lng,
-        })),
-      )
-      .returning();
-    const clientId = Object.fromEntries(demo.clients.map((c, i) => [c.id, cls[i].id]));
-
-    await tx.insert(s.requests).values(
-      demo.requests.map((r) => ({
-        number: r.number,
-        clientId: clientId[r.clientId],
-        title: r.title.ru,
-        status: r.status,
-        priority: r.priority,
-        assigneeId: r.assigneeId ? empId[r.assigneeId] : null,
-        lat: r.lat,
-        lng: r.lng,
-        dueAt: new Date(`${r.due}T18:00:00+05:00`),
-      })),
-    );
+  await db.insert(s.office).values({
+    name: "Офис веб-студии (демо)",
+    address: "Ташкент, ул. Демонстрационная, 1",
+    lat: DEFAULT_OFFICE.center.lat,
+    lng: DEFAULT_OFFICE.center.lng,
   });
 
-  console.log("Готово: база заполнена вымышленными данными.");
+  const depKeys = Object.keys(demo.departmentName) as (keyof typeof demo.departmentName)[];
+  const deps = await db
+    .insert(s.departments)
+    .values(depKeys.map((k) => ({ nameRu: demo.departmentName[k].ru, nameUz: demo.departmentName[k].uz })))
+    .returning();
+  const depId = Object.fromEntries(depKeys.map((k, i) => [k, deps[i].id]));
+
+  const places = await db
+    .insert(s.workplaces)
+    .values(demo.workplaces.map((w) => ({ code: w.code, zone: w.zone, x: w.x, y: w.y, width: w.w, height: w.h })))
+    .returning();
+  const placeId = Object.fromEntries(places.map((p) => [p.code, p.id]));
+
+  // Люди — через тот же код, что и форма админа: пароль хешируется, в базе только хеш.
+  const employeeIdByLogin: Record<string, string> = {};
+  for (const p of demo.seedPeople) {
+    const result = await createEmployee(
+      {
+        firstName: p.firstName,
+        lastName: p.lastName,
+        position: p.position,
+        departmentId: depId[p.department],
+        workplaceId: placeId[p.workplace],
+        login: p.login,
+        password: p.role === "admin" ? adminPassword : employeePassword,
+        role: p.role,
+      },
+      { userId: null },
+    );
+    if (!result.ok) throw new Error(`Не удалось создать ${p.login}: ${result.error}`);
+    employeeIdByLogin[p.login] = result.id;
+    await db.update(s.employees).set({ phone: p.phone, email: `${p.login}@example.com` }).where(eq(s.employees.id, result.id));
+  }
+
+  const cls = await db
+    .insert(s.clients)
+    .values(
+      demo.clients.map((c) => ({
+        name: c.name,
+        contactPerson: c.contact.ru,
+        phone: c.phone,
+        address: c.address.ru,
+        lat: c.lat,
+        lng: c.lng,
+      })),
+    )
+    .returning();
+  const clientId = Object.fromEntries(demo.clients.map((c, i) => [c.id, cls[i].id]));
+
+  await db.insert(s.requests).values(
+    demo.requests.map((r) => ({
+      number: r.number,
+      clientId: clientId[r.clientId],
+      title: r.title.ru,
+      status: r.status,
+      priority: r.priority,
+      assigneeId: r.assigneeLogin ? employeeIdByLogin[r.assigneeLogin] : null,
+      lat: r.lat,
+      lng: r.lng,
+      dueAt: new Date(`${r.due}T18:00:00+05:00`),
+    })),
+  );
+
+  console.log(`Готово: ${demo.seedPeople.length} учётных записей (логины: ${demo.seedPeople.map((p) => p.login).join(", ")}).`);
+  console.log("Пароли — в .env.local: SEED_ADMIN_PASSWORD (admin) и SEED_EMPLOYEE_PASSWORD (остальные).");
   process.exit(0);
 }
 

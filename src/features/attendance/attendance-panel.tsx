@@ -15,7 +15,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { pick, requests } from "@/data/demo";
 import {
   type AttendanceEvent,
   type ExitReason,
@@ -47,7 +46,9 @@ function locate(): Promise<GeolocationPosition> {
   );
 }
 
-export function AttendancePanel() {
+export type TaskOption = { id: string; number: number; title: string };
+
+export function AttendancePanel({ tasks }: { tasks: TaskOption[] }) {
   const t = useTranslations("attendance");
   const tr = useTranslations("reason");
   const locale = useLocale();
@@ -60,7 +61,6 @@ export function AttendancePanel() {
   const [choice, setChoice] = useState<ExitChoice>("lunch");
   const [requestId, setRequestId] = useState<string>();
 
-  const myRequests = requests.filter((r) => r.status === "in_progress" || r.status === "new");
   const time = (d: Date) =>
     d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", timeZone: DEFAULT_OFFICE.timezone });
 
@@ -241,9 +241,9 @@ export function AttendancePanel() {
                 className="h-9 rounded-lg border bg-background px-2"
               >
                 <option value="">—</option>
-                {myRequests.map((r) => (
+                {tasks.map((r) => (
                   <option key={r.id} value={r.id}>
-                    #{r.number} {pick(r.title, locale)}
+                    #{r.number} {r.title}
                   </option>
                 ))}
               </select>

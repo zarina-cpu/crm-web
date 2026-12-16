@@ -3,8 +3,10 @@ import { Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/site-header";
+import { getCurrentUser } from "@/lib/session";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -23,6 +25,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   return { title: { default: t("name"), template: `%s · ${t("name")}` }, description: t("description") };
 }
 
+/** Шапка с пользователем: читает сессию, поэтому внутри Suspense (Cache Components). */
+async function HeaderWithUser() {
+  const user = await getCurrentUser();
+  return <SiteHeader user={user ? { name: user.name, role: user.role } : null} />;
+}
+
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -34,7 +42,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
           <Providers>
-            <SiteHeader />
+            <Suspense fallback={<SiteHeader user="loading" />}>
+              <HeaderWithUser />
+            </Suspense>
             <main className="flex-1">{children}</main>
             <footer className="py-6 text-center text-xs text-muted-foreground">{t("demo")}</footer>
           </Providers>

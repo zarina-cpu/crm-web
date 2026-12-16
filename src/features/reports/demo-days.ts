@@ -3,15 +3,17 @@
  * После подключения базы заменяется выборкой из work_days и attendance_events.
  */
 import { addDays, differenceInCalendarDays, format, parseISO } from "date-fns";
-import { employees, requests, type DemoEmployee } from "@/data/demo";
 import type { ExitReason } from "@/lib/attendance";
 import { isWeekend, checkLateness } from "@/lib/work-schedule";
+
+/** Сотрудник для отчёта: имя и отдел уже на языке отчёта. */
+export type ReportPerson = { id: string; name: string; department: string };
 
 export type ReportExit = { reason: ExitReason; left: number; returned: number; requestNumber?: number };
 
 export type ReportDay = {
   date: string;
-  employee: DemoEmployee;
+  employee: ReportPerson;
   /** Минуты от полуночи по Ташкенту. */
   checkIn: number;
   checkOut: number | null;
@@ -36,7 +38,7 @@ function random(seed: string) {
 
 const between = (r: () => number, min: number, max: number) => Math.round(min + r() * (max - min));
 
-export function buildDemoDays(from: string, to: string): ReportDay[] {
+export function buildDemoDays(from: string, to: string, people: ReportPerson[], requestNumbers: number[]): ReportDay[] {
   const start = parseISO(from);
   const days: ReportDay[] = [];
 
@@ -44,7 +46,7 @@ export function buildDemoDays(from: string, to: string): ReportDay[] {
     const date = format(addDays(start, i), "yyyy-MM-dd");
     if (isWeekend(new Date(`${date}T12:00:00+05:00`))) continue;
 
-    for (const employee of employees) {
+    for (const employee of people) {
       const r = random(`${date}:${employee.id}`);
       if (r() < 0.05) continue; // не пришёл
 
@@ -56,10 +58,10 @@ export function buildDemoDays(from: string, to: string): ReportDay[] {
       const lateness = checkLateness(new Date(`${date}T${hh}:${mm}:${ss}+05:00`));
 
       const exits: ReportExit[] = [];
-      if (r() < 0.3) {
+      if (requestNumbers.length > 0 && r() < 0.3) {
         const left = between(r, 10 * 60, 11 * 60);
-        const request = requests[between(r, 0, requests.length - 1)];
-        exits.push({ reason: "task", left, returned: left + between(r, 45, 120), requestNumber: request.number });
+        const requestNumber = requestNumbers[between(r, 0, requestNumbers.length - 1)];
+        exits.push({ reason: "task", left, returned: left + between(r, 45, 120), requestNumber });
       }
       const lunch = between(r, 13 * 60, 13 * 60 + 20);
       exits.push({ reason: "lunch", left: lunch, returned: lunch + between(r, 30, 60) });

@@ -1,11 +1,13 @@
 import { Clock, Globe, MapPin, Timer, CalendarOff } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 import { PageShell } from "@/components/page-shell";
+import { PageSkeleton } from "@/components/page-skeleton";
+import { requireAdmin } from "@/lib/session";
 import { DEFAULT_OFFICE } from "@/lib/office-settings";
 
-export default async function SettingsPage({ params }: PageProps<"/[locale]/settings">) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+async function Content({ locale }: { locale: string }) {
+  await requireAdmin(locale);
   const t = await getTranslations();
 
   const items = [
@@ -17,7 +19,7 @@ export default async function SettingsPage({ params }: PageProps<"/[locale]/sett
   ];
 
   return (
-    <PageShell title={t("settings.title")} subtitle={t("settings.subtitle")}>
+    <>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(({ icon: Icon, label, value }) => (
           <div key={label} className="glass reveal-on-scroll flex items-center gap-4 rounded-2xl p-5">
@@ -32,6 +34,20 @@ export default async function SettingsPage({ params }: PageProps<"/[locale]/sett
         ))}
       </div>
       <p className="mt-6 text-sm text-muted-foreground">{t("common.comingSoon")}</p>
+    </>
+  );
+}
+
+export default async function SettingsPage({ params }: PageProps<"/[locale]/settings">) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("settings");
+
+  return (
+    <PageShell title={t("title")} subtitle={t("subtitle")}>
+      <Suspense fallback={<PageSkeleton rows={2} />}>
+        <Content locale={locale} />
+      </Suspense>
     </PageShell>
   );
 }

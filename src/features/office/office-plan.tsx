@@ -1,21 +1,28 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { StatusBadge, statusColor } from "@/components/status-badge";
-import { employees, pick, workplaces, zones, type Workplace } from "@/data/demo";
-import { STATUSES } from "@/lib/attendance";
+import { zones } from "@/data/demo";
+import { type ExitReason, STATUSES, type Status } from "@/lib/attendance";
+
+export type PlanPlace = {
+  code: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  occupant: { name: string; position: string; status: Status; reason: ExitReason | null } | null;
+};
 
 const W = 1000;
 const H = 600;
 
-export function OfficePlan() {
+export function OfficePlan({ workplaces }: { workplaces: PlanPlace[] }) {
   const t = useTranslations();
-  const locale = useLocale();
-  const [active, setActive] = useState<Workplace | null>(null);
-  const owner = (code: string) => employees.find((e) => e.workplace === code);
-  const activeOwner = active ? owner(active.code) : undefined;
+  const [active, setActive] = useState<PlanPlace | null>(null);
+  const activeOwner = active?.occupant;
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_16rem]">
@@ -51,7 +58,7 @@ export function OfficePlan() {
           ))}
 
           {workplaces.map((w, i) => {
-            const e = owner(w.code);
+            const e = w.occupant;
             const color = e ? statusColor[e.status] : "var(--muted)";
             const isActive = active?.code === w.code;
             return (
@@ -59,7 +66,7 @@ export function OfficePlan() {
                 key={w.code}
                 tabIndex={0}
                 role="button"
-                aria-label={`${w.code}: ${e ? `${pick(e.name, locale)}, ${t(`status.${e.status}`)}` : t("office.free")}`}
+                aria-label={`${w.code}: ${e ? `${e.name}, ${t(`status.${e.status}`)}` : t("office.free")}`}
                 onMouseEnter={() => setActive(w)}
                 onFocus={() => setActive(w)}
                 onClick={() => setActive(w)}
@@ -84,7 +91,7 @@ export function OfficePlan() {
                   {w.code}
                 </text>
                 <text x={w.x + 10} y={w.y + 44} className="fill-foreground text-[12px]">
-                  {e ? pick(e.name, locale).split(" ")[0] : t("office.free")}
+                  {e ? e.name.split(" ")[0] : t("office.free")}
                 </text>
               </motion.g>
             );
@@ -106,8 +113,8 @@ export function OfficePlan() {
               </div>
               {activeOwner ? (
                 <>
-                  <div className="mt-1 font-heading text-xl font-bold">{pick(activeOwner.name, locale)}</div>
-                  <div className="text-sm text-muted-foreground">{pick(activeOwner.position, locale)}</div>
+                  <div className="mt-1 font-heading text-xl font-bold">{activeOwner.name}</div>
+                  <div className="text-sm text-muted-foreground">{activeOwner.position}</div>
                   <StatusBadge
                     status={activeOwner.status}
                     detail={activeOwner.reason ? t(`reason.${activeOwner.reason}`) : undefined}

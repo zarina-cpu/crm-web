@@ -61,16 +61,73 @@ export const employees = pgTable("employees", {
   isActive: boolean("is_active").notNull().default(true),
 });
 
-/** Учётные записи. Таблицы сессий Better Auth добавятся при подключении входа. */
-export const users = pgTable("users", {
-  id: id(),
-  login: text("login").notNull().unique(),
-  passwordHash: text("password_hash"),
+/* ───────────── Вход в систему (таблицы Better Auth) ─────────────
+ * Пароль хранится только в виде хеша (scrypt) в account.password — открытым текстом никогда.
+ */
+
+export const user = pgTable("user", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  emailVerified: boolean("email_verified").notNull().default(false),
+  image: text("image"),
+  /** Логин для входа (плагин username). */
+  username: text("username").unique(),
+  displayUsername: text("display_username"),
   role: roleEnum("role").notNull().default("employee"),
-  employeeId: uuid("employee_id").references(() => employees.id),
+  employeeId: uuid("employee_id").references(() => employees.id, { onDelete: "set null" }),
   locale: localeEnum("locale").notNull().default("ru"),
-  isActive: boolean("is_active").notNull().default(true),
-  createdAt: createdAt(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const session = pgTable(
+  "session",
+  {
+    id: text("id").primaryKey(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    token: text("token").notNull().unique(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    ipAddress: text("ip_address"),
+    userAgent: text("user_agent"),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+  },
+  (t) => [index("session_user_idx").on(t.userId)],
+);
+
+export const account = pgTable(
+  "account",
+  {
+    id: text("id").primaryKey(),
+    accountId: text("account_id").notNull(),
+    providerId: text("provider_id").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    accessToken: text("access_token"),
+    refreshToken: text("refresh_token"),
+    idToken: text("id_token"),
+    accessTokenExpiresAt: timestamp("access_token_expires_at", { withTimezone: true }),
+    refreshTokenExpiresAt: timestamp("refresh_token_expires_at", { withTimezone: true }),
+    scope: text("scope"),
+    /** Хеш пароля (scrypt). */
+    password: text("password"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("account_user_idx").on(t.userId)],
+);
+
+export const verification = pgTable("verification", {
+  id: text("id").primaryKey(),
+  identifier: text("identifier").notNull(),
+  value: text("value").notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 /** Офис — одна запись: координаты, геозона и правила рабочего дня. */
@@ -160,8 +217,8 @@ export const attendanceEvents = pgTable(
     lat: doublePrecision("lat"),
     lng: doublePrecision("lng"),
     accuracyM: real("accuracy_m"),
-    createdBy: uuid("created_by").references(() => users.id),
-    correctedBy: uuid("corrected_by").references(() => users.id),
+    createdBy: text("created_by").references(() => user.id),
+    correctedBy: text("corrected_by").references(() => user.id),
     correctionNote: text("correction_note"),
   },
   (t) => [index("attendance_events_day_idx").on(t.workDayId)],
@@ -188,7 +245,7 @@ export const locationPoints = pgTable(
 
 export const auditLog = pgTable("audit_log", {
   id: id(),
-  userId: uuid("user_id").references(() => users.id),
+  userId: text("user_id").references(() => user.id),
   /** Для запросов ИИ-агента — ключ, которым он вошёл. */
   agentTokenId: uuid("agent_token_id"),
   action: text("action").notNull(),

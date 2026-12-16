@@ -3,32 +3,12 @@
  * Пока база данных не подключена, страницы берут данные отсюда.
  * Тот же набор загружается в базу скриптом `npm run db:seed`.
  */
-import type { ExitReason, Status } from "@/lib/attendance";
 import type { Locale } from "@/i18n/routing";
 
 export type Localized = Record<Locale, string>;
 export const pick = (value: Localized, locale: string) => value[locale as Locale] ?? value.ru;
 
 export type DepartmentId = "dev" | "design" | "pm";
-
-export type DemoEmployee = {
-  id: string;
-  name: Localized;
-  position: Localized;
-  department: DepartmentId;
-  phone: string;
-  email: string;
-  workplace: string | null;
-  status: Status;
-  reason?: ExitReason;
-  requestId?: string;
-  /** Время последней смены статуса, "ЧЧ:ММ" по Ташкенту. */
-  since?: string;
-  /** Первый приход сегодня, "ЧЧ:ММ:СС" по Ташкенту. */
-  checkIn?: string;
-  /** Последняя точка, только для статуса `out`. */
-  location?: { lat: number; lng: number; at: string };
-};
 
 export type DemoClient = {
   id: string;
@@ -49,7 +29,7 @@ export type DemoRequest = {
   title: Localized;
   status: RequestStatus;
   priority: "low" | "normal" | "high";
-  assigneeId: string | null;
+  assigneeLogin: string | null;
   due: string;
   lat?: number;
   lng?: number;
@@ -72,162 +52,27 @@ export type Zone = {
   h: number;
 };
 
-/** Демо-«сегодня»: понедельник. Все времена ниже — для этой даты. */
-export const DEMO_DATE = "2026-12-14";
+/** Люди для npm run db:seed: 1 админ и 5 сотрудников. Все вымышленные. */
+export type SeedPerson = {
+  login: string;
+  role: "admin" | "employee";
+  firstName: string;
+  lastName: string;
+  position: string;
+  department: DepartmentId;
+  workplace: string;
+  phone: string;
+};
 
 const phone = (n: number) => `+998 90 000-00-${String(n).padStart(2, "0")}`;
 
-export const employees: DemoEmployee[] = [
-  {
-    id: "e1",
-    name: { ru: "Тимур Каримов", uz: "Timur Karimov" },
-    position: { ru: "Frontend-разработчик", uz: "Frontend-dasturchi" },
-    department: "dev",
-    phone: phone(1),
-    email: "timur.karimov@example.com",
-    workplace: "D-1",
-    status: "in",
-    since: "08:52",
-    checkIn: "08:52:14",
-  },
-  {
-    id: "e2",
-    name: { ru: "Малика Азизова", uz: "Malika Azizova" },
-    position: { ru: "Дизайнер", uz: "Dizayner" },
-    department: "design",
-    phone: phone(2),
-    email: "malika.azizova@example.com",
-    workplace: "G-1",
-    status: "in",
-    since: "09:12",
-    checkIn: "09:12:40",
-  },
-  {
-    id: "e3",
-    name: { ru: "Жасур Рахимов", uz: "Jasur Rahimov" },
-    position: { ru: "Backend-разработчик", uz: "Backend-dasturchi" },
-    department: "dev",
-    phone: phone(3),
-    email: "jasur.rahimov@example.com",
-    workplace: "D-2",
-    status: "out",
-    reason: "task",
-    requestId: "r1",
-    since: "11:20",
-    checkIn: "08:58:02",
-    location: { lat: 41.2995, lng: 69.2401, at: "12:05" },
-  },
-  {
-    id: "e4",
-    name: { ru: "Дилноза Юсупова", uz: "Dilnoza Yusupova" },
-    position: { ru: "Менеджер проектов", uz: "Loyiha menejeri" },
-    department: "pm",
-    phone: phone(4),
-    email: "dilnoza.yusupova@example.com",
-    workplace: "P-1",
-    status: "in",
-    since: "08:40",
-    checkIn: "08:40:31",
-  },
-  {
-    id: "e5",
-    name: { ru: "Анна Ким", uz: "Anna Kim" },
-    position: { ru: "UI/UX-дизайнер", uz: "UI/UX-dizayner" },
-    department: "design",
-    phone: phone(5),
-    email: "anna.kim@example.com",
-    workplace: "G-2",
-    status: "out",
-    reason: "lunch",
-    since: "12:55",
-    checkIn: "09:03:47",
-    location: { lat: 41.3142, lng: 69.2851, at: "13:00" },
-  },
-  {
-    id: "e6",
-    name: { ru: "Шерзод Тошматов", uz: "Sherzod Toshmatov" },
-    position: { ru: "Тимлид", uz: "Jamoa yetakchisi" },
-    department: "dev",
-    phone: phone(6),
-    email: "sherzod.toshmatov@example.com",
-    workplace: "D-3",
-    status: "in",
-    since: "08:30",
-    checkIn: "08:30:09",
-  },
-  {
-    id: "e7",
-    name: { ru: "Нилуфар Хасанова", uz: "Nilufar Hasanova" },
-    position: { ru: "Аккаунт-менеджер", uz: "Akkaunt-menejer" },
-    department: "pm",
-    phone: phone(7),
-    email: "nilufar.hasanova@example.com",
-    workplace: "P-2",
-    status: "out",
-    reason: "task",
-    requestId: "r3",
-    since: "10:45",
-    checkIn: "09:20:55",
-    location: { lat: 41.3275, lng: 69.3317, at: "12:02" },
-  },
-  {
-    id: "e8",
-    name: { ru: "Андрей Пак", uz: "Andrey Pak" },
-    position: { ru: "DevOps-инженер", uz: "DevOps-muhandis" },
-    department: "dev",
-    phone: phone(8),
-    email: "andrey.pak@example.com",
-    workplace: "D-4",
-    status: "off",
-  },
-  {
-    id: "e9",
-    name: { ru: "Гулнора Мирзаева", uz: "Gulnora Mirzayeva" },
-    position: { ru: "Иллюстратор", uz: "Illyustrator" },
-    department: "design",
-    phone: phone(9),
-    email: "gulnora.mirzayeva@example.com",
-    workplace: "G-3",
-    status: "in",
-    since: "09:05",
-    checkIn: "09:05:59",
-  },
-  {
-    id: "e10",
-    name: { ru: "Бобур Алимов", uz: "Bobur Alimov" },
-    position: { ru: "QA-инженер", uz: "QA-muhandis" },
-    department: "dev",
-    phone: phone(10),
-    email: "bobur.alimov@example.com",
-    workplace: "D-5",
-    status: "off",
-  },
-  {
-    id: "e11",
-    name: { ru: "Елена Цой", uz: "Yelena Tsoy" },
-    position: { ru: "Контент-менеджер", uz: "Kontent-menejer" },
-    department: "pm",
-    phone: phone(11),
-    email: "elena.tsoy@example.com",
-    workplace: "P-3",
-    status: "out",
-    reason: "personal",
-    since: "11:50",
-    checkIn: "08:57:20",
-    location: { lat: 41.2856, lng: 69.2034, at: "12:01" },
-  },
-  {
-    id: "e12",
-    name: { ru: "Азиз Набиев", uz: "Aziz Nabiyev" },
-    position: { ru: "Мобильный разработчик", uz: "Mobil dasturchi" },
-    department: "dev",
-    phone: phone(12),
-    email: "aziz.nabiyev@example.com",
-    workplace: "D-6",
-    status: "in",
-    since: "09:06",
-    checkIn: "09:06:00",
-  },
+export const seedPeople: SeedPerson[] = [
+  { login: "admin", role: "admin", firstName: "Дилноза", lastName: "Юсупова", position: "Офис-менеджер", department: "pm", workplace: "P-1", phone: phone(1) },
+  { login: "timur", role: "employee", firstName: "Тимур", lastName: "Каримов", position: "Frontend-разработчик", department: "dev", workplace: "D-1", phone: phone(2) },
+  { login: "malika", role: "employee", firstName: "Малика", lastName: "Азизова", position: "Дизайнер", department: "design", workplace: "G-1", phone: phone(3) },
+  { login: "jasur", role: "employee", firstName: "Жасур", lastName: "Рахимов", position: "Backend-разработчик", department: "dev", workplace: "D-2", phone: phone(4) },
+  { login: "anna", role: "employee", firstName: "Анна", lastName: "Ким", position: "UI/UX-дизайнер", department: "design", workplace: "G-2", phone: phone(5) },
+  { login: "aziz", role: "employee", firstName: "Азиз", lastName: "Набиев", position: "Мобильный разработчик", department: "dev", workplace: "D-3", phone: phone(6) },
 ];
 
 export const clients: DemoClient[] = [
@@ -286,7 +131,7 @@ export const requests: DemoRequest[] = [
     title: { ru: "Настроить сервер и почту", uz: "Server va pochtani sozlash" },
     status: "in_progress",
     priority: "high",
-    assigneeId: "e3",
+    assigneeLogin: "jasur",
     due: "2026-12-15",
     lat: 41.2995,
     lng: 69.2401,
@@ -298,7 +143,7 @@ export const requests: DemoRequest[] = [
     title: { ru: "Редизайн интернет-магазина", uz: "Internet-doʻkon redizayni" },
     status: "in_progress",
     priority: "normal",
-    assigneeId: "e2",
+    assigneeLogin: "malika",
     due: "2026-12-28",
   },
   {
@@ -308,7 +153,7 @@ export const requests: DemoRequest[] = [
     title: { ru: "Фотосъёмка каталога в шоуруме", uz: "Shourumda katalog suratga olish" },
     status: "in_progress",
     priority: "normal",
-    assigneeId: "e7",
+    assigneeLogin: "anna",
     due: "2026-12-14",
     lat: 41.3275,
     lng: 69.3317,
@@ -320,7 +165,7 @@ export const requests: DemoRequest[] = [
     title: { ru: "Лендинг для новой линейки продуктов", uz: "Yangi mahsulotlar uchun lending" },
     status: "new",
     priority: "low",
-    assigneeId: null,
+    assigneeLogin: null,
     due: "2027-01-10",
   },
   {
@@ -330,7 +175,7 @@ export const requests: DemoRequest[] = [
     title: { ru: "Мобильное приложение: запись на занятия", uz: "Mobil ilova: darslarga yozilish" },
     status: "new",
     priority: "high",
-    assigneeId: "e12",
+    assigneeLogin: "aziz",
     due: "2027-01-20",
   },
   {
@@ -340,7 +185,7 @@ export const requests: DemoRequest[] = [
     title: { ru: "Логотип и фирменный стиль", uz: "Logotip va firma uslubi" },
     status: "done",
     priority: "normal",
-    assigneeId: "e9",
+    assigneeLogin: "malika",
     due: "2026-12-10",
   },
 ];
@@ -386,6 +231,4 @@ export const departmentName: Record<DepartmentId, Localized> = {
   pm: { ru: "Менеджмент", uz: "Menejment" },
 };
 
-export const employeeById = (id: string | null | undefined) => employees.find((e) => e.id === id);
 export const clientById = (id: string) => clients.find((c) => c.id === id);
-export const requestById = (id: string | undefined) => requests.find((r) => r.id === id);

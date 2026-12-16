@@ -58,7 +58,8 @@
     "lateBy": "{minutes} daqiqa, {time} da keldi",
     "openRequests": "Ochiq arizalar",
     "nobodyLate": "Bugun hech kim kechikmadi",
-    "scrollHint": "Pastga aylantiring"
+    "scrollHint": "Pastga aylantiring",
+    "empty": "Ochiq arizalar yoʻq"
   },
   "attendance": {
     "title": "Davomat",
@@ -97,14 +98,18 @@
     "department": "Boʻlim",
     "phone": "Telefon",
     "status": "Holat",
-    "searchPlaceholder": "Ism, lavozim yoki boʻlim"
+    "searchPlaceholder": "Ism, lavozim yoki boʻlim",
+    "login": "Login",
+    "role": "Rol",
+    "actions": "Amallar"
   },
   "clients": {
     "title": "Mijozlar",
     "subtitle": "Biz ishlaydigan kompaniyalar",
     "contact": "Aloqa",
     "address": "Manzil",
-    "requests": "{count} ta ariza"
+    "requests": "{count} ta ariza",
+    "empty": "Mijozlar yoʻq"
   },
   "requests": {
     "title": "Arizalar",
@@ -124,7 +129,8 @@
       "low": "Past",
       "normal": "Oddiy",
       "high": "Yuqori"
-    }
+    },
+    "empty": "Arizalar yoʻq"
   },
   "office": {
     "title": "Ofis rejasi",
@@ -144,7 +150,8 @@
     "subtitle": "Ofisdan tashqaridagi xodimlar hozir qayerda",
     "office": "Ofis",
     "loading": "Xarita yuklanmoqda…",
-    "attribution": "Xarita: OpenFreeMap, maʼlumotlar © OpenStreetMap"
+    "attribution": "Xarita: OpenFreeMap, maʼlumotlar © OpenStreetMap",
+    "empty": "Hozir ofisdan tashqarida hech kim yoʻq"
   },
   "reports": {
     "title": "Hisobotlar",
@@ -187,7 +194,8 @@
       "duration": "Davomiyligi",
       "reason": "Sabab",
       "request": "Ariza"
-    }
+    },
+    "demoHistory": "Belgilar bazaga saqlanmaguncha, hisobotdagi kunlar tarixi namunaviy (xodimlar — bazadan)"
   },
   "settings": {
     "title": "Sozlamalar",
@@ -198,5 +206,58 @@
     "timezone": "Vaqt mintaqasi",
     "weekend": "Dam olish kunlari",
     "weekendDays": "Shanba, yakshanba"
+  },
+  "auth": {
+    "title": "Kirish",
+    "subtitle": "Belgilash va ofisni koʻrish uchun kiring",
+    "login": "Login",
+    "password": "Parol",
+    "submit": "Kirish",
+    "submitting": "Kirilmoqda…",
+    "error": "Login yoki parol notoʻgʻri",
+    "tooMany": "Urinishlar juda koʻp. Bir daqiqa kuting",
+    "logout": "Chiqish",
+    "denied": "Bu sahifa faqat admin uchun",
+    "account": "Hisob",
+    "roles": {
+      "admin": "Admin",
+      "employee": "Xodim"
+    }
+  },
+  "manage": {
+    "add": "Xodim qoʻshish",
+    "edit": "Tahrirlash",
+    "editTitle": "Xodimni tahrirlash",
+    "addTitle": "Yangi xodim",
+    "firstName": "Ism",
+    "lastName": "Familiya",
+    "position": "Lavozim",
+    "department": "Boʻlim",
+    "workplace": "Ish joyi",
+    "noWorkplace": "Joysiz",
+    "login": "Login",
+    "loginHint": "Lotin harflari, raqamlar va _ — 3 dan 30 tagacha belgi",
+    "password": "Parol",
+    "passwordNew": "Kirish paroli",
+    "passwordReset": "Yangi parol (oʻzgartirmaslik uchun boʻsh qoldiring)",
+    "passwordHint": "Kamida 8 belgi. Faqat xesh koʻrinishida saqlanadi",
+    "role": "Rol",
+    "save": "Saqlash",
+    "saving": "Saqlanmoqda…",
+    "cancel": "Bekor qilish",
+    "created": "Xodim qoʻshildi",
+    "updated": "Oʻzgarishlar saqlandi",
+    "you": "bu siz",
+    "errors": {
+      "required": "Maydonni toʻldiring",
+      "login": "Faqat lotin harflari, raqamlar va _ (3–30 belgi)",
+      "loginTaken": "Bu login band",
+      "password": "Parol kamida 8 belgi",
+      "workplaceTaken": "Bu joy band",
+      "selfDemote": "Oʻzingizdan admin rolini olib boʻlmaydi",
+      "forbidden": "Huquq yetarli emas",
+      "notFound": "Xodim topilmadi",
+      "unknown": "Saqlab boʻlmadi, qaytadan urinib koʻring"
+    }
   }
 }

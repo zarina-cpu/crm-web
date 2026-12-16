@@ -134,6 +134,14 @@
 - Каждый запрос агента пишется в `audit_log`.
 - Список вопросов и инструментов — в SPEC.md, раздел 6.
 
+## Вход и учётные записи
+
+- Вход по логину и паролю (Better Auth, плагин `username`). Пароли хранятся только как хеш (scrypt).
+- Самостоятельной регистрации нет: сотрудников и их учётки создаёт и меняет админ (`src/features/employees`). Логика — в `service.ts`, её же использует `npm run db:seed`.
+- Проверка входа — в `src/proxy.ts` (быстрая, по cookie) и **на сервере в каждой странице** (`requireUser`, `requireAdmin` из `src/lib/session.ts`). Админские API и server actions проверяют роль сами.
+- Демо-логины: `admin` (админ), `timur`, `malika`, `jasur`, `anna`, `aziz` (сотрудники). Пароли — в `.env.local` (`SEED_ADMIN_PASSWORD`, `SEED_EMPLOYEE_PASSWORD`), в чат и в git их не писать.
+- Порт 3000 бывает занят, dev-сервер тогда выбирает другой; в разработке доверяются все `localhost`-адреса (`trustedOrigins` в `src/lib/auth.ts`).
+
 ## Тестовые данные
 
 - **Все сотрудники и клиенты вымышленные.** Не используй реальные имена известных людей, реальные телефоны, почты и адреса людей.
@@ -171,7 +179,7 @@ npm run dev          запуск для разработки (http://localhost:
 npm run build        сборка
 npm run lint         проверка кода
 npm test             тесты логики
-npm run test:e2e     тесты в браузере
+npm run test:e2e     тесты входа и прав в браузере (нужен запущенный сайт; адрес — E2E_BASE_URL)
 npm run typecheck    проверка типов
 npm run db:generate  создать миграцию по схеме (без подключения к базе)
 npm run db:migrate   миграции базы

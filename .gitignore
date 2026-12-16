@@ -45,3 +45,7 @@ next-env.d.ts
 
 # копируется из node_modules скриптом scripts/copy-maplibre-worker.mjs
 /public/maplibre/
+
+# результаты Playwright
+/test-results/
+/playwright-report/

@@ -1,5 +1,4 @@
 import ExcelJS from "exceljs";
-import { departmentName, pick } from "@/data/demo";
 import type { ExitReason } from "@/lib/attendance";
 import type { ReportDay } from "./demo-days";
 
@@ -42,7 +41,7 @@ function fill(row: ExcelJS.Row, argb: string) {
   });
 }
 
-export async function buildWorkbook(days: ReportDay[], { t, reason }: Labels, locale: string): Promise<ArrayBuffer> {
+export async function buildWorkbook(days: ReportDay[], { t, reason }: Labels): Promise<ArrayBuffer> {
   const wb = new ExcelJS.Workbook();
   wb.creator = "Office-CRM";
   wb.created = new Date();
@@ -70,8 +69,8 @@ export async function buildWorkbook(days: ReportDay[], { t, reason }: Labels, lo
   for (const d of days) {
     const row = daysSheet.addRow({
       date: asDate(d.date),
-      employee: pick(d.employee.name, locale),
-      department: pick(departmentName[d.employee.department], locale),
+      employee: d.employee.name,
+      department: d.employee.department,
       checkIn: asTime(d.checkIn),
       checkOut: d.checkOut === null ? "—" : asTime(d.checkOut),
       late: d.isLate ? t("yes") : t("no"),
@@ -115,8 +114,8 @@ export async function buildWorkbook(days: ReportDay[], { t, reason }: Labels, lo
   for (const list of byEmployee.values()) {
     const e = list[0].employee;
     totalsSheet.addRow({
-      employee: pick(e.name, locale),
-      department: pick(departmentName[e.department], locale),
+      employee: e.name,
+      department: e.department,
       workDays: list.length,
       lateCount: list.filter((d) => d.isLate).length,
       lateSum: list.reduce((s, d) => s + d.lateMinutes, 0),
@@ -144,7 +143,7 @@ export async function buildWorkbook(days: ReportDay[], { t, reason }: Labels, lo
     for (const x of d.exits) {
       exitsSheet.addRow({
         date: asDate(d.date),
-        employee: pick(d.employee.name, locale),
+        employee: d.employee.name,
         left: asTime(x.left),
         returned: asTime(x.returned),
         duration: asTime(x.returned - x.left),

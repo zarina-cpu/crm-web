@@ -1,36 +1,91 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { Pencil, Search, UserPlus } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useDeferredValue, useMemo, useState } from "react";
 import { StatusBadge } from "@/components/status-badge";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { departmentName, employees, pick, type DemoEmployee } from "@/data/demo";
+import type { EmployeeRow, WorkplaceOption } from "@/features/data/queries";
 import { STATUSES, type Status } from "@/lib/attendance";
 import { cn } from "@/lib/utils";
+import { EmployeeFormDialog } from "./employee-form-dialog";
+import type { EmployeeFormValues } from "./schema";
 
-export function EmployeesTable() {
+const EMPTY: EmployeeFormValues = {
+  firstName: "",
+  lastName: "",
+  position: "",
+  departmentId: null,
+  workplaceId: null,
+  login: "",
+  password: "",
+  role: "employee",
+};
+
+export function EmployeesTable({
+  rows,
+  canManage,
+  currentUserId,
+  departments,
+  workplaces,
+}: {
+  rows: EmployeeRow[];
+  canManage: boolean;
+  currentUserId: string;
+  departments: { id: string; ru: string; uz: string }[];
+  workplaces: WorkplaceOption[];
+}) {
   const t = useTranslations();
-  const locale = useLocale();
+  const locale = useLocale() as "ru" | "uz";
+  const format = useFormatter();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<Status | "all">("all");
+  const [editing, setEditing] = useState<EmployeeFormValues | null>(null);
   const deferredQuery = useDeferredValue(query);
 
-  const rows = useMemo(() => {
+  const filtered = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
-    const text = (e: DemoEmployee) =>
-      [pick(e.name, locale), pick(e.position, locale), pick(departmentName[e.department], locale)].join(" ").toLowerCase();
-    return employees.filter((e) => (status === "all" || e.status === status) && (!q || text(e).includes(q)));
-  }, [deferredQuery, locale, status]);
+    const text = (e: EmployeeRow) =>
+      [e.firstName, e.lastName, e.position, e.department?.[locale], e.login].join(" ").toLowerCase();
+    return rows.filter((e) => (status === "all" || e.status === status) && (!q || text(e).includes(q)));
+  }, [deferredQuery, locale, rows, status]);
 
-  const detail = (e: DemoEmployee) =>
-    e.status === "out" && e.reason
-      ? `${t(`reason.${e.reason}`)}, ${t("common.since", { time: e.since! })}`
-      : e.since
-        ? t("common.since", { time: e.since })
+  const since = (iso: string | null) =>
+    iso ? t("common.since", { time: format.dateTime(new Date(iso), { hour: "2-digit", minute: "2-digit" }) }) : undefined;
+  const detail = (e: EmployeeRow) =>
+    e.status === "out" && e.statusReason
+      ? [t(`reason.${e.statusReason}`), since(e.statusChangedAt)].filter(Boolean).join(", ")
+      : e.status !== "off"
+        ? since(e.statusChangedAt)
         : undefined;
+
+  /** Место можно выбрать, если оно свободно или уже принадлежит этому сотруднику. */
+  const workplaceOptions = (forEmployeeId?: string) =>
+    workplaces.map((w) => {
+      const owner = rows.find((r) => r.workplaceId === w.id);
+      return {
+        id: w.id,
+        label: owner && owner.id !== forEmployeeId ? `${w.code} — ${owner.firstName} ${owner.lastName}` : w.code,
+        disabled: Boolean(owner && owner.id !== forEmployeeId),
+      };
+    });
+
+  const openEdit = (e: EmployeeRow) =>
+    setEditing({
+      id: e.id,
+      firstName: e.firstName,
+      lastName: e.lastName,
+      position: e.position,
+      departmentId: e.departmentId,
+      workplaceId: e.workplaceId,
+      login: e.login ?? "",
+      password: "",
+      role: e.role ?? "employee",
+    });
 
   return (
     <div className="glass rounded-2xl p-4">
@@ -61,6 +116,12 @@ export function EmployeesTable() {
             </button>
           ))}
         </div>
+        {canManage && (
+          <Button onClick={() => setEditing(EMPTY)} className="ml-auto">
+            <UserPlus className="size-4" />
+            {t("manage.add")}
+          </Button>
+        )}
       </div>
 
       <Table>
@@ -68,14 +129,15 @@ export function EmployeesTable() {
           <TableRow>
             <TableHead>{t("employees.name")}</TableHead>
             <TableHead className="hidden md:table-cell">{t("employees.department")}</TableHead>
-            <TableHead className="hidden lg:table-cell">{t("employees.phone")}</TableHead>
+            {canManage && <TableHead className="hidden lg:table-cell">{t("employees.login")}</TableHead>}
             <TableHead className="hidden sm:table-cell">{t("common.workplace")}</TableHead>
             <TableHead>{t("employees.status")}</TableHead>
+            {canManage && <TableHead className="w-10" aria-label={t("employees.actions")} />}
           </TableRow>
         </TableHeader>
         <TableBody>
           <AnimatePresence initial={false}>
-            {rows.map((e) => (
+            {filtered.map((e) => (
               <motion.tr
                 key={e.id}
                 layout
@@ -86,25 +148,58 @@ export function EmployeesTable() {
               >
                 <TableCell>
                   <div className="flex items-center gap-3">
-                    <Avatar name={pick(e.name, locale)} />
+                    <Avatar name={`${e.firstName} ${e.lastName}`} />
                     <div>
-                      <div className="font-medium">{pick(e.name, locale)}</div>
-                      <div className="text-xs text-muted-foreground">{pick(e.position, locale)}</div>
+                      <div className="font-medium">
+                        {e.firstName} {e.lastName}
+                        {e.role === "admin" && (
+                          <Badge variant="secondary" className="ml-2 align-middle">
+                            {t("auth.roles.admin")}
+                          </Badge>
+                        )}
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        {e.position}
+                        {e.userId === currentUserId && ` · ${t("manage.you")}`}
+                      </div>
                     </div>
                   </div>
                 </TableCell>
-                <TableCell className="hidden md:table-cell">{pick(departmentName[e.department], locale)}</TableCell>
-                <TableCell className="hidden font-mono text-xs lg:table-cell">{e.phone}</TableCell>
-                <TableCell className="hidden sm:table-cell">{e.workplace ?? "—"}</TableCell>
+                <TableCell className="hidden md:table-cell">{e.department?.[locale] ?? "—"}</TableCell>
+                {canManage && <TableCell className="hidden font-mono text-xs lg:table-cell">{e.login ?? "—"}</TableCell>}
+                <TableCell className="hidden sm:table-cell">{e.workplaceCode ?? "—"}</TableCell>
                 <TableCell>
                   <StatusBadge status={e.status} detail={detail(e)} />
                 </TableCell>
+                {canManage && (
+                  <TableCell>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => openEdit(e)}
+                      aria-label={`${t("manage.edit")}: ${e.firstName} ${e.lastName}`}
+                      title={t("manage.edit")}
+                    >
+                      <Pencil className="size-4" />
+                    </Button>
+                  </TableCell>
+                )}
               </motion.tr>
             ))}
           </AnimatePresence>
         </TableBody>
       </Table>
-      {rows.length === 0 && <p className="py-8 text-center text-muted-foreground">{t("common.noData")}</p>}
+      {filtered.length === 0 && <p className="py-8 text-center text-muted-foreground">{t("common.noData")}</p>}
+
+      {canManage && editing && (
+        <EmployeeFormDialog
+          open
+          onOpenChange={(open) => !open && setEditing(null)}
+          initial={editing}
+          departments={departments.map((d) => ({ id: d.id, label: d[locale] }))}
+          workplaces={workplaceOptions(editing.id)}
+        />
+      )}
     </div>
   );
 }
