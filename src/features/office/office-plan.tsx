@@ -108,13 +108,13 @@ export function OfficePlan({ workplaces }: { workplaces: PlanPlace[] }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
             >
-              <div className="text-sm text-muted-foreground">
+              <div className="text-muted-foreground text-sm">
                 {t("common.workplace")} {active.code}
               </div>
               {activeOwner ? (
                 <>
-                  <div className="mt-1 font-heading text-xl font-bold">{activeOwner.name}</div>
-                  <div className="text-sm text-muted-foreground">{activeOwner.position}</div>
+                  <div className="font-heading mt-1 text-xl font-bold">{activeOwner.name}</div>
+                  <div className="text-muted-foreground text-sm">{activeOwner.position}</div>
                   <StatusBadge
                     status={activeOwner.status}
                     detail={activeOwner.reason ? t(`reason.${activeOwner.reason}`) : undefined}
@@ -122,11 +122,11 @@ export function OfficePlan({ workplaces }: { workplaces: PlanPlace[] }) {
                   />
                 </>
               ) : (
-                <div className="mt-1 font-heading text-xl font-bold">{t("office.free")}</div>
+                <div className="font-heading mt-1 text-xl font-bold">{t("office.free")}</div>
               )}
             </motion.div>
           ) : (
-            <motion.p key="hint" className="text-sm text-muted-foreground">
+            <motion.p key="hint" className="text-muted-foreground text-sm">
               {t("office.subtitle")}
             </motion.p>
           )}
@@ -141,7 +141,7 @@ export function OfficePlan({ workplaces }: { workplaces: PlanPlace[] }) {
             </li>
           ))}
           <li className="flex items-center gap-2">
-            <span className="size-3 rounded bg-muted" />
+            <span className="bg-muted size-3 rounded" />
             {t("office.free")}
           </li>
         </ul>

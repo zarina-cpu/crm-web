@@ -109,7 +109,30 @@
     "contact": "Aloqa",
     "address": "Manzil",
     "requests": "{count} ta ariza",
-    "empty": "Mijozlar yoʻq"
+    "empty": "Mijozlar yoʻq",
+    "add": "Mijoz qoʻshish",
+    "addTitle": "Yangi mijoz",
+    "addSubtitle": "Nomi, telefon va manzil — xaritada nuqtani belgilang",
+    "name": "Nomi",
+    "phone": "Telefon",
+    "phoneHint": "Masalan, +998 90 123-45-67",
+    "addressHint": "Shahar, tuman, koʻcha, uy",
+    "pickTitle": "Xaritadagi manzil",
+    "pickHint": "Belgi qoʻyish uchun xaritaga bosing. Belgini sudrab ham boʻladi.",
+    "coordinates": "Nuqta: {lat}, {lng}",
+    "noPoint": "Xaritada nuqta tanlanmagan",
+    "save": "Saqlash",
+    "saving": "Saqlanmoqda…",
+    "created": "Mijoz qoʻshildi",
+    "back": "Mijozlar roʻyxatiga",
+    "mapTitle": "Xaritadagi mijozlar",
+    "errors": {
+      "required": "Bu maydonni toʻldiring",
+      "phone": "Telefonni kiriting: raqamlar, probel, qavs va defis",
+      "location": "Xaritada nuqtani belgilang",
+      "forbidden": "Bu amal faqat adminga ochiq",
+      "unknown": "Saqlab boʻlmadi, qayta urinib koʻring"
+    }
   },
   "requests": {
     "title": "Arizalar",
@@ -118,19 +141,46 @@
     "client": "Mijoz",
     "assignee": "Ijrochi",
     "due": "Muddat",
-    "priority": "Muhimlik",
     "statuses": {
       "new": "Yangi",
+      "assigned": "Tayinlangan",
       "in_progress": "Jarayonda",
-      "done": "Bajarildi",
-      "cancelled": "Bekor qilindi"
+      "done": "Bajarilgan"
     },
-    "priorities": {
-      "low": "Past",
-      "normal": "Oddiy",
-      "high": "Yuqori"
-    },
-    "empty": "Arizalar yoʻq"
+    "empty": "Arizalar yoʻq",
+    "add": "Buyurtma yaratish",
+    "addTitle": "Yangi buyurtma",
+    "addSubtitle": "Mijozni tanlang, vazifani yozing, mas’ul va muddatni belgilang",
+    "description": "Tavsif",
+    "descriptionHint": "Nima qilish kerak (kamida 5 belgi)",
+    "selectClient": "Mijozni tanlang",
+    "status": "Holati",
+    "unassigned": "Tayinlanmagan",
+    "save": "Yaratish",
+    "saving": "Yaratilmoqda…",
+    "created": "№{number} buyurtma yaratildi",
+    "updated": "Buyurtma yangilandi",
+    "back": "Buyurtmalar roʻyxatiga",
+    "filterStatus": "Holati",
+    "filterAssignee": "Ijrochi",
+    "all": "Hammasi",
+    "noAssignee": "Ijrochisiz",
+    "reset": "Filtrlarni tozalash",
+    "found": "{count} ta buyurtma topildi",
+    "takeWork": "Ishga olish",
+    "markDone": "Bajarildi",
+    "assignLabel": "№{number} buyurtma ijrochisi",
+    "statusLabel": "№{number} buyurtma holati",
+    "overdue": "muddati oʻtgan",
+    "address": "Manzil",
+    "errors": {
+      "required": "Bu maydonni toʻldiring",
+      "description": "Vazifani yozing: 5 dan 1000 gacha belgi",
+      "assigneeRequired": "“Jarayonda” holati uchun ijrochi kerak",
+      "forbidden": "Bu amal sizga ochiq emas",
+      "notFound": "Topilmadi — sahifani yangilang",
+      "unknown": "Saqlab boʻlmadi, qayta urinib koʻring"
+    }
   },
   "office": {
     "title": "Ofis rejasi",

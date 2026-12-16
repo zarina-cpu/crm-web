@@ -13,7 +13,7 @@ async function Content({ locale }: { locale: string }) {
   return (
     <>
       <ReportForm defaultFrom={`${today.slice(0, 8)}01`} defaultTo={today} />
-      <p className="mt-4 max-w-xl text-sm text-muted-foreground">{t("demoHistory")}</p>
+      <p className="text-muted-foreground mt-4 max-w-xl text-sm">{t("demoHistory")}</p>
     </>
   );
 }

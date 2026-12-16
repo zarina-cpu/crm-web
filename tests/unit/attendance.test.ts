@@ -1,11 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  TransitionError,
-  allowedEvents,
-  canRecordLocation,
-  nextStatus,
-  requiresGeofence,
-} from "@/lib/attendance";
+import { TransitionError, allowedEvents, canRecordLocation, nextStatus, requiresGeofence } from "@/lib/attendance";
 
 describe("nextStatus", () => {
   it("Пришёл: off → in", () => {

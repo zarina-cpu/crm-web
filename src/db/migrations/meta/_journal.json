@@ -8,6 +8,13 @@
       "when": 1797431645570,
       "tag": "0000_jazzy_the_captain",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797433064193,
+      "tag": "0001_clean_shiver_man",
+      "breakpoints": true
     }
   ]
 }

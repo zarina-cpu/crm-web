@@ -65,14 +65,17 @@ export async function createEmployee(input: EmployeeInput, actor: Actor): Promis
     .returning({ id: employees.id });
 
   try {
-    const created = await ctx.internalAdapter.createUser({
-      name: `${input.firstName} ${input.lastName}`,
-      email: technicalEmail(input.login),
-      username: input.login,
-      displayUsername: input.login,
-      role: input.role,
-      employeeId: employee.id,
-    }, ADMIN_SOURCE);
+    const created = await ctx.internalAdapter.createUser(
+      {
+        name: `${input.firstName} ${input.lastName}`,
+        email: technicalEmail(input.login),
+        username: input.login,
+        displayUsername: input.login,
+        role: input.role,
+        employeeId: employee.id,
+      },
+      ADMIN_SOURCE,
+    );
     await ctx.internalAdapter.linkAccount({
       userId: created.id,
       accountId: created.id,
@@ -108,8 +111,10 @@ export async function updateEmployee(input: EmployeeInput & { id: string }, acto
   if (existing.userId && existing.userId === actor.userId && input.role !== "admin") {
     return { ok: false, error: "selfDemote", field: "role" };
   }
-  if (await loginTaken(input.login, existing.userId ?? undefined)) return { ok: false, error: "loginTaken", field: "login" };
-  if (await workplaceTaken(input.workplaceId, input.id)) return { ok: false, error: "workplaceTaken", field: "workplaceId" };
+  if (await loginTaken(input.login, existing.userId ?? undefined))
+    return { ok: false, error: "loginTaken", field: "login" };
+  if (await workplaceTaken(input.workplaceId, input.id))
+    return { ok: false, error: "workplaceTaken", field: "workplaceId" };
 
   const ctx = await auth.$context;
   await db
@@ -129,7 +134,9 @@ export async function updateEmployee(input: EmployeeInput & { id: string }, acto
   const userFields = {
     name: `${input.firstName} ${input.lastName}`,
     role: input.role,
-    ...(loginChanged ? { username: input.login, displayUsername: input.login, email: technicalEmail(input.login) } : {}),
+    ...(loginChanged
+      ? { username: input.login, displayUsername: input.login, email: technicalEmail(input.login) }
+      : {}),
   };
 
   let userId = existing.userId;

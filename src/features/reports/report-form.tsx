@@ -40,12 +40,16 @@ export function ReportForm({ defaultFrom, defaultTo }: { defaultFrom: string; de
         href={valid ? href : undefined}
         aria-disabled={!valid}
         download
-        className={cn(buttonVariants({ size: "lg" }), "mt-6 h-12 w-full rounded-xl text-base", !valid && "pointer-events-none opacity-50")}
+        className={cn(
+          buttonVariants({ size: "lg" }),
+          "mt-6 h-12 w-full rounded-xl text-base",
+          !valid && "pointer-events-none opacity-50",
+        )}
       >
         <Download className="size-5" />
         {t("download")}
       </a>
-      <p className="mt-3 text-sm text-muted-foreground">{t("sheets")}</p>
+      <p className="text-muted-foreground mt-3 text-sm">{t("sheets")}</p>
     </div>
   );
 }

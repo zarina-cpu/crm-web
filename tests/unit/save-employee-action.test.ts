@@ -63,7 +63,11 @@ describe("saveEmployee: права", () => {
 
   it("сервер заново проверяет данные, даже если форма их пропустила", async () => {
     getCurrentUser.mockResolvedValue(admin);
-    expect(await saveEmployee({ ...valid, login: "bad login" })).toMatchObject({ ok: false, error: "login", field: "login" });
+    expect(await saveEmployee({ ...valid, login: "bad login" })).toMatchObject({
+      ok: false,
+      error: "login",
+      field: "login",
+    });
     expect(await saveEmployee({ ...valid, password: "x" })).toMatchObject({ ok: false, error: "password" });
     expect(createEmployee).not.toHaveBeenCalled();
   });

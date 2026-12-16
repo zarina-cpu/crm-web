@@ -20,19 +20,13 @@ export type DemoClient = {
   lng: number;
 };
 
-export type RequestStatus = "new" | "in_progress" | "done" | "cancelled";
-
 export type DemoRequest = {
   id: string;
-  number: number;
   clientId: string;
-  title: Localized;
-  status: RequestStatus;
-  priority: "low" | "normal" | "high";
+  description: string;
+  status: "new" | "assigned" | "in_progress" | "done";
   assigneeLogin: string | null;
   due: string;
-  lat?: number;
-  lng?: number;
 };
 
 export type Workplace = {
@@ -67,12 +61,66 @@ export type SeedPerson = {
 const phone = (n: number) => `+998 90 000-00-${String(n).padStart(2, "0")}`;
 
 export const seedPeople: SeedPerson[] = [
-  { login: "admin", role: "admin", firstName: "Дилноза", lastName: "Юсупова", position: "Офис-менеджер", department: "pm", workplace: "P-1", phone: phone(1) },
-  { login: "timur", role: "employee", firstName: "Тимур", lastName: "Каримов", position: "Frontend-разработчик", department: "dev", workplace: "D-1", phone: phone(2) },
-  { login: "malika", role: "employee", firstName: "Малика", lastName: "Азизова", position: "Дизайнер", department: "design", workplace: "G-1", phone: phone(3) },
-  { login: "jasur", role: "employee", firstName: "Жасур", lastName: "Рахимов", position: "Backend-разработчик", department: "dev", workplace: "D-2", phone: phone(4) },
-  { login: "anna", role: "employee", firstName: "Анна", lastName: "Ким", position: "UI/UX-дизайнер", department: "design", workplace: "G-2", phone: phone(5) },
-  { login: "aziz", role: "employee", firstName: "Азиз", lastName: "Набиев", position: "Мобильный разработчик", department: "dev", workplace: "D-3", phone: phone(6) },
+  {
+    login: "admin",
+    role: "admin",
+    firstName: "Дилноза",
+    lastName: "Юсупова",
+    position: "Офис-менеджер",
+    department: "pm",
+    workplace: "P-1",
+    phone: phone(1),
+  },
+  {
+    login: "timur",
+    role: "employee",
+    firstName: "Тимур",
+    lastName: "Каримов",
+    position: "Frontend-разработчик",
+    department: "dev",
+    workplace: "D-1",
+    phone: phone(2),
+  },
+  {
+    login: "malika",
+    role: "employee",
+    firstName: "Малика",
+    lastName: "Азизова",
+    position: "Дизайнер",
+    department: "design",
+    workplace: "G-1",
+    phone: phone(3),
+  },
+  {
+    login: "jasur",
+    role: "employee",
+    firstName: "Жасур",
+    lastName: "Рахимов",
+    position: "Backend-разработчик",
+    department: "dev",
+    workplace: "D-2",
+    phone: phone(4),
+  },
+  {
+    login: "anna",
+    role: "employee",
+    firstName: "Анна",
+    lastName: "Ким",
+    position: "UI/UX-дизайнер",
+    department: "design",
+    workplace: "G-2",
+    phone: phone(5),
+  },
+  {
+    login: "aziz",
+    role: "employee",
+    firstName: "Азиз",
+    lastName: "Набиев",
+    position: "Мобильный разработчик",
+    department: "dev",
+    workplace: "D-3",
+    phone: phone(6),
+  },
 ];
 
 export const clients: DemoClient[] = [
@@ -126,65 +174,41 @@ export const clients: DemoClient[] = [
 export const requests: DemoRequest[] = [
   {
     id: "r1",
-    number: 1024,
     clientId: "c1",
-    title: { ru: "Настроить сервер и почту", uz: "Server va pochtani sozlash" },
+    description: "Настроить сервер и корпоративную почту в офисе на Чиланзаре",
     status: "in_progress",
-    priority: "high",
     assigneeLogin: "jasur",
-    due: "2026-12-15",
-    lat: 41.2995,
-    lng: 69.2401,
+    due: "2026-12-18",
   },
   {
     id: "r2",
-    number: 1025,
     clientId: "c2",
-    title: { ru: "Редизайн интернет-магазина", uz: "Internet-doʻkon redizayni" },
-    status: "in_progress",
-    priority: "normal",
+    description: "Редизайн интернет-магазина: главная страница и карточка товара",
+    status: "assigned",
     assigneeLogin: "malika",
     due: "2026-12-28",
   },
   {
     id: "r3",
-    number: 1026,
     clientId: "c3",
-    title: { ru: "Фотосъёмка каталога в шоуруме", uz: "Shourumda katalog suratga olish" },
+    description: "Фотосъёмка каталога мебели в шоуруме",
     status: "in_progress",
-    priority: "normal",
     assigneeLogin: "anna",
-    due: "2026-12-14",
-    lat: 41.3275,
-    lng: 69.3317,
+    due: "2026-12-17",
   },
   {
     id: "r4",
-    number: 1027,
     clientId: "c4",
-    title: { ru: "Лендинг для новой линейки продуктов", uz: "Yangi mahsulotlar uchun lending" },
+    description: "Лендинг для новой линейки продуктов",
     status: "new",
-    priority: "low",
     assigneeLogin: null,
     due: "2027-01-10",
   },
   {
     id: "r5",
-    number: 1028,
     clientId: "c5",
-    title: { ru: "Мобильное приложение: запись на занятия", uz: "Mobil ilova: darslarga yozilish" },
-    status: "new",
-    priority: "high",
-    assigneeLogin: "aziz",
-    due: "2027-01-20",
-  },
-  {
-    id: "r6",
-    number: 1023,
-    clientId: "c1",
-    title: { ru: "Логотип и фирменный стиль", uz: "Logotip va firma uslubi" },
+    description: "Логотип и фирменный стиль детского центра",
     status: "done",
-    priority: "normal",
     assigneeLogin: "malika",
     due: "2026-12-10",
   },

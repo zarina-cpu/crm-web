@@ -55,7 +55,9 @@ export function EmployeesTable({
   }, [deferredQuery, locale, rows, status]);
 
   const since = (iso: string | null) =>
-    iso ? t("common.since", { time: format.dateTime(new Date(iso), { hour: "2-digit", minute: "2-digit" }) }) : undefined;
+    iso
+      ? t("common.since", { time: format.dateTime(new Date(iso), { hour: "2-digit", minute: "2-digit" }) })
+      : undefined;
   const detail = (e: EmployeeRow) =>
     e.status === "out" && e.statusReason
       ? [t(`reason.${e.statusReason}`), since(e.statusChangedAt)].filter(Boolean).join(", ")
@@ -91,7 +93,7 @@ export function EmployeesTable({
     <div className="glass rounded-2xl p-4">
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <div className="relative min-w-60 flex-1">
-          <Search className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="text-muted-foreground absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -144,7 +146,7 @@ export function EmployeesTable({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="border-b transition-colors hover:bg-muted/50"
+                className="hover:bg-muted/50 border-b transition-colors"
               >
                 <TableCell>
                   <div className="flex items-center gap-3">
@@ -158,7 +160,7 @@ export function EmployeesTable({
                           </Badge>
                         )}
                       </div>
-                      <div className="text-xs text-muted-foreground">
+                      <div className="text-muted-foreground text-xs">
                         {e.position}
                         {e.userId === currentUserId && ` · ${t("manage.you")}`}
                       </div>
@@ -166,7 +168,9 @@ export function EmployeesTable({
                   </div>
                 </TableCell>
                 <TableCell className="hidden md:table-cell">{e.department?.[locale] ?? "—"}</TableCell>
-                {canManage && <TableCell className="hidden font-mono text-xs lg:table-cell">{e.login ?? "—"}</TableCell>}
+                {canManage && (
+                  <TableCell className="hidden font-mono text-xs lg:table-cell">{e.login ?? "—"}</TableCell>
+                )}
                 <TableCell className="hidden sm:table-cell">{e.workplaceCode ?? "—"}</TableCell>
                 <TableCell>
                   <StatusBadge status={e.status} detail={detail(e)} />
@@ -189,7 +193,7 @@ export function EmployeesTable({
           </AnimatePresence>
         </TableBody>
       </Table>
-      {filtered.length === 0 && <p className="py-8 text-center text-muted-foreground">{t("common.noData")}</p>}
+      {filtered.length === 0 && <p className="text-muted-foreground py-8 text-center">{t("common.noData")}</p>}
 
       {canManage && editing && (
         <EmployeeFormDialog
@@ -211,7 +215,7 @@ export function Avatar({ name }: { name: string }) {
     .join("")
     .slice(0, 2);
   return (
-    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-linear-to-br from-brand to-brand-2 text-xs font-bold text-white">
+    <span className="from-brand to-brand-2 grid size-9 shrink-0 place-items-center rounded-full bg-linear-to-br text-xs font-bold text-white">
       {initials}
     </span>
   );

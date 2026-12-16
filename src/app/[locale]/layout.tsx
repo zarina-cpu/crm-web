@@ -46,7 +46,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
               <HeaderWithUser />
             </Suspense>
             <main className="flex-1">{children}</main>
-            <footer className="py-6 text-center text-xs text-muted-foreground">{t("demo")}</footer>
+            <footer className="text-muted-foreground py-6 text-center text-xs">{t("demo")}</footer>
           </Providers>
         </NextIntlClientProvider>
       </body>

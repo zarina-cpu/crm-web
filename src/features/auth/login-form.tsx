@@ -44,18 +44,18 @@ export function LoginForm() {
       initial={{ opacity: 0, y: 24, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ type: "spring", stiffness: 220, damping: 24 }}
-      className="glass w-full max-w-sm rounded-3xl p-7 shadow-2xl shadow-brand/10"
+      className="glass shadow-brand/10 w-full max-w-sm rounded-3xl p-7 shadow-2xl"
       noValidate
     >
       <h1 className="font-heading text-3xl font-extrabold tracking-tight">
         <span className="text-gradient">{t("title")}</span>
       </h1>
-      <p className="mt-1 text-sm text-muted-foreground">{t("subtitle")}</p>
+      <p className="text-muted-foreground mt-1 text-sm">{t("subtitle")}</p>
 
       <label className="mt-6 grid gap-1.5 text-sm font-medium">
         {t("login")}
         <span className="relative">
-          <User className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <User className="text-muted-foreground absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
           <Input
             {...register("username")}
             autoComplete="username"
@@ -69,7 +69,7 @@ export function LoginForm() {
       <label className="mt-4 grid gap-1.5 text-sm font-medium">
         {t("password")}
         <span className="relative">
-          <KeyRound className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <KeyRound className="text-muted-foreground absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
           <Input
             {...register("password")}
             type="password"
@@ -85,13 +85,18 @@ export function LoginForm() {
           role="alert"
           initial={{ opacity: 0, x: -8 }}
           animate={{ opacity: 1, x: [0, -6, 6, -3, 3, 0] }}
-          className="mt-4 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive"
+          className="bg-destructive/10 text-destructive mt-4 rounded-lg px-3 py-2 text-sm"
         >
           {error}
         </motion.p>
       )}
 
-      <Button type="submit" size="lg" disabled={formState.isSubmitting} className="mt-6 h-11 w-full rounded-xl text-base">
+      <Button
+        type="submit"
+        size="lg"
+        disabled={formState.isSubmitting}
+        className="mt-6 h-11 w-full rounded-xl text-base"
+      >
         <LogIn className="size-4" />
         {formState.isSubmitting ? t("submitting") : t("submit")}
       </Button>

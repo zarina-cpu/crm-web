@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, count, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { clients, departments, employees, locationPoints, requests, user, workDays, workplaces } from "@/db/schema";
 import type { ExitReason, Status } from "@/lib/attendance";
@@ -108,27 +108,39 @@ export async function lateOn(date: string) {
 export type RequestRow = {
   id: string;
   number: number;
+  /** Первая строка описания: короткое название для списков. */
   title: string;
-  status: "new" | "in_progress" | "done" | "cancelled";
-  priority: "low" | "normal" | "high";
+  description: string;
+  status: "new" | "assigned" | "in_progress" | "done";
   dueAt: string | null;
+  clientId: string;
   clientName: string;
+  clientAddress: string | null;
+  assigneeId: string | null;
   assignee: string | null;
 };
 
-/** Заявки: админ видит все, сотрудник — только назначенные ему. */
-export async function listRequests(viewer: CurrentUser, options: { openOnly?: boolean } = {}): Promise<RequestRow[]> {
+export type RequestFilters = { openOnly?: boolean; status?: RequestRow["status"]; assigneeId?: string | "none" };
+
+/** Заявки: админ видит все, сотрудник — только назначенные ему. Фильтры по статусу и исполнителю. */
+export async function listRequests(viewer: CurrentUser, filters: RequestFilters = {}): Promise<RequestRow[]> {
   const conditions = [];
   if (viewer.role !== "admin") {
     if (!viewer.employeeId) return [];
     conditions.push(eq(requests.assigneeId, viewer.employeeId));
+  } else if (filters.assigneeId === "none") {
+    conditions.push(isNull(requests.assigneeId));
+  } else if (filters.assigneeId) {
+    conditions.push(eq(requests.assigneeId, filters.assigneeId));
   }
-  if (options.openOnly) conditions.push(inArray(requests.status, ["new", "in_progress"]));
+  if (filters.status) conditions.push(eq(requests.status, filters.status));
+  if (filters.openOnly) conditions.push(inArray(requests.status, ["new", "assigned", "in_progress"]));
 
   const rows = await getDb()
     .select({
       r: requests,
       clientName: clients.name,
+      clientAddress: clients.address,
       assigneeFirst: employees.firstName,
       assigneeLast: employees.lastName,
     })
@@ -141,13 +153,30 @@ export async function listRequests(viewer: CurrentUser, options: { openOnly?: bo
   return rows.map(({ r, ...x }) => ({
     id: r.id,
     number: r.number,
-    title: r.title,
+    title: r.description.split("\n")[0],
+    description: r.description,
     status: r.status,
-    priority: r.priority,
     dueAt: r.dueAt?.toISOString() ?? null,
+    clientId: r.clientId,
     clientName: x.clientName,
+    clientAddress: x.clientAddress,
+    assigneeId: r.assigneeId,
     assignee: x.assigneeFirst ? `${x.assigneeFirst} ${x.assigneeLast}` : null,
   }));
+}
+
+/** Сотрудники, которым можно назначать заявки. */
+export async function listAssignees() {
+  const rows = await getDb()
+    .select({ id: employees.id, firstName: employees.firstName, lastName: employees.lastName })
+    .from(employees)
+    .where(eq(employees.isActive, true))
+    .orderBy(asc(employees.lastName), asc(employees.firstName));
+  return rows.map((e) => ({ id: e.id, name: `${e.firstName} ${e.lastName}` }));
+}
+
+export async function listClientOptions() {
+  return getDb().select({ id: clients.id, name: clients.name }).from(clients).orderBy(asc(clients.name));
 }
 
 /** Клиенты: админ видит всех, сотрудник — только клиентов своих заявок. */
@@ -160,20 +189,21 @@ export async function listClients(viewer: CurrentUser) {
     .groupBy(requests.clientId)
     .as("rc");
 
-  const query = db
+  const rows = await db
     .select({
       id: clients.id,
       name: clients.name,
       contact: clients.contactPerson,
       phone: clients.phone,
       address: clients.address,
+      lat: clients.lat,
+      lng: clients.lng,
       requests: sql<number>`coalesce(${requestCount.n}, 0)`.mapWith(Number),
     })
     .from(clients)
     .leftJoin(requestCount, eq(requestCount.clientId, clients.id))
     .orderBy(asc(clients.name));
 
-  const rows = await query;
   return viewer.role === "admin" ? rows : rows.filter((c) => c.requests > 0);
 }
 

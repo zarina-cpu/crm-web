@@ -8,7 +8,13 @@ import { Hero } from "@/features/home/hero";
 import { StatCards } from "@/features/home/stat-cards";
 import { requireUser } from "@/lib/session";
 
-async function Dashboard({ locale, searchParams }: { locale: string; searchParams: PageProps<"/[locale]">["searchParams"] }) {
+async function Dashboard({
+  locale,
+  searchParams,
+}: {
+  locale: string;
+  searchParams: PageProps<"/[locale]">["searchParams"];
+}) {
   const user = await requireUser(locale);
   const { denied } = await searchParams;
   const t = await getTranslations();
@@ -23,7 +29,7 @@ async function Dashboard({ locale, searchParams }: { locale: string; searchParam
   return (
     <>
       {denied && (
-        <p role="alert" className="glass rounded-2xl px-5 py-3 text-sm font-medium text-destructive">
+        <p role="alert" className="glass text-destructive rounded-2xl px-5 py-3 text-sm font-medium">
           {t("auth.denied")}
         </p>
       )}
@@ -39,7 +45,7 @@ async function Dashboard({ locale, searchParams }: { locale: string; searchParam
         <section className="glass reveal-on-scroll rounded-2xl p-5">
           <h2 className="font-heading text-lg font-bold">{t("home.lateToday")}</h2>
           {late.length === 0 ? (
-            <p className="mt-3 text-sm text-muted-foreground">{t("home.nobodyLate")}</p>
+            <p className="text-muted-foreground mt-3 text-sm">{t("home.nobodyLate")}</p>
           ) : (
             <ul className="mt-3 divide-y">
               {late.map((e) => (
@@ -48,7 +54,7 @@ async function Dashboard({ locale, searchParams }: { locale: string; searchParam
                     <div className="font-medium">
                       {e.firstName} {e.lastName}
                     </div>
-                    <div className="text-xs text-muted-foreground">
+                    <div className="text-muted-foreground text-xs">
                       {t("home.lateBy", {
                         minutes: e.lateMinutes,
                         time: format.dateTime(e.checkInAt, { hour: "2-digit", minute: "2-digit" }),
@@ -65,7 +71,7 @@ async function Dashboard({ locale, searchParams }: { locale: string; searchParam
         <section className="glass reveal-on-scroll rounded-2xl p-5">
           <h2 className="font-heading text-lg font-bold">{t("home.openRequests")}</h2>
           {open.length === 0 ? (
-            <p className="mt-3 text-sm text-muted-foreground">{t("home.empty")}</p>
+            <p className="text-muted-foreground mt-3 text-sm">{t("home.empty")}</p>
           ) : (
             <ul className="mt-3 divide-y">
               {open.map((r) => (
@@ -74,7 +80,7 @@ async function Dashboard({ locale, searchParams }: { locale: string; searchParam
                     <div className="truncate font-medium">
                       <span className="text-muted-foreground">#{r.number}</span> {r.title}
                     </div>
-                    <div className="text-xs text-muted-foreground">
+                    <div className="text-muted-foreground text-xs">
                       {r.clientName}
                       {r.assignee && ` · ${r.assignee}`}
                     </div>

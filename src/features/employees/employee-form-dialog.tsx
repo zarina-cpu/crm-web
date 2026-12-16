@@ -71,9 +71,9 @@ export function EmployeeFormDialog({
       {label}
       {input}
       {formState.errors[name] ? (
-        <span className="text-xs font-normal text-destructive">{errorText(formState.errors[name]?.message)}</span>
+        <span className="text-destructive text-xs font-normal">{errorText(formState.errors[name]?.message)}</span>
       ) : (
-        hint && <span className="text-xs font-normal text-muted-foreground">{hint}</span>
+        hint && <span className="text-muted-foreground text-xs font-normal">{hint}</span>
       )}
     </label>
   );
@@ -140,7 +140,11 @@ export function EmployeeFormDialog({
             <Input {...register("password")} type="password" autoComplete="new-password" />,
           )}
 
-          {formError && <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">{formError}</p>}
+          {formError && (
+            <p role="alert" className="bg-destructive/10 text-destructive rounded-lg px-3 py-2 text-sm">
+              {formError}
+            </p>
+          )}
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>

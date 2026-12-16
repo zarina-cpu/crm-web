@@ -23,17 +23,17 @@ async function Content({ locale }: { locale: string }) {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(({ icon: Icon, label, value }) => (
           <div key={label} className="glass reveal-on-scroll flex items-center gap-4 rounded-2xl p-5">
-            <span className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary">
+            <span className="bg-primary/10 text-primary grid size-11 place-items-center rounded-xl">
               <Icon className="size-5" />
             </span>
             <div>
-              <div className="text-sm text-muted-foreground">{label}</div>
+              <div className="text-muted-foreground text-sm">{label}</div>
               <div className="font-heading text-xl font-bold">{value}</div>
             </div>
           </div>
         ))}
       </div>
-      <p className="mt-6 text-sm text-muted-foreground">{t("common.comingSoon")}</p>
+      <p className="text-muted-foreground mt-6 text-sm">{t("common.comingSoon")}</p>
     </>
   );
 }

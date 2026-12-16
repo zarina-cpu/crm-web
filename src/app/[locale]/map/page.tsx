@@ -22,7 +22,7 @@ async function Content({ locale }: { locale: string }) {
       <div className="glass rounded-3xl p-2">
         <CityMapLoader markers={markers} />
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">
+      <p className="text-muted-foreground mt-2 text-xs">
         {markers.length === 0 && `${t("empty")} · `}
         {t("attribution")}
       </p>

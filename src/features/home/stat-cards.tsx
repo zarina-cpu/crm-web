@@ -33,11 +33,11 @@ export function StatCards({ items }: { items: { status: Status; label: string; v
           transition={{ delay: i * 0.08, type: "spring", stiffness: 260, damping: 24 }}
           className="glass rounded-2xl p-5 shadow-lg shadow-black/5"
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+          <div className="text-muted-foreground flex items-center gap-2 text-sm font-medium">
             <StatusDot status={item.status} className="size-2.5" />
             {item.label}
           </div>
-          <div className="mt-2 font-heading text-5xl font-extrabold tabular-nums">
+          <div className="font-heading mt-2 text-5xl font-extrabold tabular-nums">
             <CountUp value={item.value} />
           </div>
         </motion.div>

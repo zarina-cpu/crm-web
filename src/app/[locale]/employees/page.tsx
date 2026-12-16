@@ -13,7 +13,7 @@ async function Content({ locale }: { locale: string }) {
 
   return (
     <>
-      <p className="-mt-4 mb-4 text-muted-foreground">{t("subtitle", { count: rows.length })}</p>
+      <p className="text-muted-foreground -mt-4 mb-4">{t("subtitle", { count: rows.length })}</p>
       <EmployeesTable
         rows={rows}
         canManage={user.role === "admin"}

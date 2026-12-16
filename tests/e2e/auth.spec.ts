@@ -32,7 +32,10 @@ const createdLogins: string[] = [];
 test.afterAll(async () => {
   const db = getDb();
   for (const login of createdLogins) {
-    const [u] = await db.select({ id: user.id, employeeId: user.employeeId }).from(user).where(eq(user.username, login));
+    const [u] = await db
+      .select({ id: user.id, employeeId: user.employeeId })
+      .from(user)
+      .where(eq(user.username, login));
     if (!u) continue;
     if (u.employeeId) await db.delete(auditLog).where(eq(auditLog.entityId, u.employeeId));
     await db.delete(user).where(eq(user.id, u.id));
@@ -221,6 +224,8 @@ test("узбекский интерфейс: страница входа и вх
   await page.getByLabel("Parol").fill(EMPLOYEE_PASSWORD);
   await page.getByRole("button", { name: "Kirish" }).click();
   await expect(page).toHaveURL(/\/uz$/);
-  await expect(page.getByText("Malika Azizova").first()).not.toBeVisible().catch(() => undefined);
+  await expect(page.getByText("Malika Azizova").first())
+    .not.toBeVisible()
+    .catch(() => undefined);
   await expect(page.getByRole("navigation", { name: "Menyu" }).getByRole("link", { name: "Xodimlar" })).toBeVisible();
 });

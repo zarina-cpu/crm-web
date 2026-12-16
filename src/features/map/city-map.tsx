@@ -8,18 +8,7 @@ import { useEffect, useRef } from "react";
 import { statusColor } from "@/components/status-badge";
 import type { ExitReason } from "@/lib/attendance";
 import { DEFAULT_OFFICE } from "@/lib/office-settings";
-
-/** Бесплатные стили OpenFreeMap: без регистрации и без ключей. */
-const STYLE = {
-  light: "https://tiles.openfreemap.org/styles/positron",
-  dark: "https://tiles.openfreemap.org/styles/dark",
-};
-
-/** Воркер карты лежит в public/ (см. scripts/copy-maplibre-worker.mjs). */
-maplibregl.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
-
-const escape = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+import { MAP_STYLE as STYLE, escapeHtml as escape } from "./map-style";
 
 export type MapMarker = { id: string; name: string; reason: ExitReason | null; lat: number; lng: number; at: string };
 

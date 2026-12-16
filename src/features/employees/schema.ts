@@ -40,5 +40,4 @@ export type EmployeeFormValues = z.input<typeof employeeFormSchema>;
 export type EmployeeInput = z.output<typeof employeeFormSchema>;
 
 export type SaveEmployeeResult =
-  | { ok: true; id: string }
-  | { ok: false; error: EmployeeErrorKey; field?: keyof EmployeeFormValues };
+  { ok: true; id: string } | { ok: false; error: EmployeeErrorKey; field?: keyof EmployeeFormValues };

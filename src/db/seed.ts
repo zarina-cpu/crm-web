@@ -81,7 +81,10 @@ async function main() {
     );
     if (!result.ok) throw new Error(`Не удалось создать ${p.login}: ${result.error}`);
     employeeIdByLogin[p.login] = result.id;
-    await db.update(s.employees).set({ phone: p.phone, email: `${p.login}@example.com` }).where(eq(s.employees.id, result.id));
+    await db
+      .update(s.employees)
+      .set({ phone: p.phone, email: `${p.login}@example.com` })
+      .where(eq(s.employees.id, result.id));
   }
 
   const cls = await db
@@ -100,20 +103,20 @@ async function main() {
   const clientId = Object.fromEntries(demo.clients.map((c, i) => [c.id, cls[i].id]));
 
   await db.insert(s.requests).values(
-    demo.requests.map((r) => ({
-      number: r.number,
+    demo.requests.map((r, i) => ({
+      number: 1024 + i,
       clientId: clientId[r.clientId],
-      title: r.title.ru,
+      description: r.description,
       status: r.status,
-      priority: r.priority,
       assigneeId: r.assigneeLogin ? employeeIdByLogin[r.assigneeLogin] : null,
-      lat: r.lat,
-      lng: r.lng,
       dueAt: new Date(`${r.due}T18:00:00+05:00`),
+      closedAt: r.status === "done" ? new Date(`${r.due}T12:00:00+05:00`) : null,
     })),
   );
 
-  console.log(`Готово: ${demo.seedPeople.length} учётных записей (логины: ${demo.seedPeople.map((p) => p.login).join(", ")}).`);
+  console.log(
+    `Готово: ${demo.seedPeople.length} учётных записей (логины: ${demo.seedPeople.map((p) => p.login).join(", ")}).`,
+  );
   console.log("Пароли — в .env.local: SEED_ADMIN_PASSWORD (admin) и SEED_EMPLOYEE_PASSWORD (остальные).");
   process.exit(0);
 }

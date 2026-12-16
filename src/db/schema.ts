@@ -22,8 +22,7 @@ export const localeEnum = pgEnum("locale", ["ru", "uz"]);
 export const statusEnum = pgEnum("employee_status", ["off", "out", "in"]);
 export const exitReasonEnum = pgEnum("exit_reason", ["lunch", "task", "personal"]);
 export const eventTypeEnum = pgEnum("attendance_event_type", ["check_in", "exit", "return", "day_end", "auto_close"]);
-export const requestStatusEnum = pgEnum("request_status", ["new", "in_progress", "done", "cancelled"]);
-export const priorityEnum = pgEnum("priority", ["low", "normal", "high"]);
+export const requestStatusEnum = pgEnum("request_status", ["new", "assigned", "in_progress", "done"]);
 
 const id = () => uuid("id").primaryKey().defaultRandom();
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
@@ -158,6 +157,7 @@ export const clients = pgTable("clients", {
   createdAt: createdAt(),
 });
 
+/** Заявка: клиент, описание, статус, ответственный и срок. Адрес для выезда берётся у клиента. */
 export const requests = pgTable(
   "requests",
   {
@@ -166,14 +166,9 @@ export const requests = pgTable(
     clientId: uuid("client_id")
       .notNull()
       .references(() => clients.id),
-    title: text("title").notNull(),
-    description: text("description"),
+    description: text("description").notNull(),
     status: requestStatusEnum("status").notNull().default("new"),
-    priority: priorityEnum("priority").notNull().default("normal"),
     assigneeId: uuid("assignee_id").references(() => employees.id, { onDelete: "set null" }),
-    address: text("address"),
-    lat: doublePrecision("lat"),
-    lng: doublePrecision("lng"),
     dueAt: timestamp("due_at", { withTimezone: true }),
     createdAt: createdAt(),
     closedAt: timestamp("closed_at", { withTimezone: true }),

@@ -12,7 +12,10 @@ import { routing } from "@/i18n/routing";
 import type { ExitReason } from "@/lib/attendance";
 
 const MAX_DAYS = 93;
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((s) => isValid(parseISO(s)));
+const isoDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .refine((s) => isValid(parseISO(s)));
 
 const query = z
   .object({ from: isoDate, to: isoDate, locale: z.string().optional() })
@@ -52,7 +55,12 @@ export async function GET(request: Request) {
     name: `${p.firstName} ${p.lastName}`,
     department: p.department?.[locale] ?? "",
   }));
-  const days = buildDemoDays(from, to, persons, requestRows.map((r) => r.number));
+  const days = buildDemoDays(
+    from,
+    to,
+    persons,
+    requestRows.map((r) => r.number),
+  );
 
   const buffer = await buildWorkbook(days, labels);
   return new Response(buffer, {

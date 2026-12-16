@@ -134,7 +134,7 @@ export function AttendancePanel({ tasks }: { tasks: TaskOption[] }) {
           animate={{ backgroundColor: statusColor[status], opacity: 0.35 }}
           transition={{ duration: 0.6 }}
         />
-        <p className="text-sm font-medium text-muted-foreground">{t("currentStatus")}</p>
+        <p className="text-muted-foreground text-sm font-medium">{t("currentStatus")}</p>
         <AnimatePresence mode="wait">
           <motion.div
             key={status}
@@ -172,7 +172,7 @@ export function AttendancePanel({ tasks }: { tasks: TaskOption[] }) {
           {dayClosed && <p className="text-muted-foreground sm:col-span-2">{t("dayClosed")}</p>}
         </div>
 
-        <label className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
+        <label className="text-muted-foreground mt-8 flex items-center gap-2 text-sm">
           <input
             type="checkbox"
             checked={demoInOffice}
@@ -181,13 +181,13 @@ export function AttendancePanel({ tasks }: { tasks: TaskOption[] }) {
           />
           {t("demoGeo")}
         </label>
-        <p className="mt-1 text-xs text-muted-foreground">{t("demoNote")}</p>
+        <p className="text-muted-foreground mt-1 text-xs">{t("demoNote")}</p>
       </section>
 
       <section className="glass rounded-3xl p-6">
         <h2 className="font-heading text-lg font-bold">{t("history")}</h2>
         {log.length === 0 ? (
-          <p className="mt-3 text-sm text-muted-foreground">{t("empty")}</p>
+          <p className="text-muted-foreground mt-3 text-sm">{t("empty")}</p>
         ) : (
           <ol className="mt-3 space-y-2">
             <AnimatePresence initial={false}>
@@ -197,10 +197,10 @@ export function AttendancePanel({ tasks }: { tasks: TaskOption[] }) {
                   layout
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  className="flex items-center justify-between rounded-xl bg-background/60 px-3 py-2 text-sm"
+                  className="bg-background/60 flex items-center justify-between rounded-xl px-3 py-2 text-sm"
                 >
                   <span>{e.type === "exit" ? t("events.exit", { reason: tr(e.reason) }) : t(`events.${e.type}`)}</span>
-                  <time className="font-mono text-muted-foreground tabular-nums">{time(e.at)}</time>
+                  <time className="text-muted-foreground font-mono tabular-nums">{time(e.at)}</time>
                 </motion.li>
               ))}
             </AnimatePresence>
@@ -224,7 +224,7 @@ export function AttendancePanel({ tasks }: { tasks: TaskOption[] }) {
                 onClick={() => setChoice(id)}
                 className={cn(
                   "flex flex-col items-center gap-2 rounded-xl border p-4 text-sm font-medium transition-all",
-                  choice === id ? "border-primary bg-primary/10 ring-2 ring-primary/40" : "hover:bg-muted",
+                  choice === id ? "border-primary bg-primary/10 ring-primary/40 ring-2" : "hover:bg-muted",
                 )}
               >
                 <Icon className="size-5" />
@@ -238,7 +238,7 @@ export function AttendancePanel({ tasks }: { tasks: TaskOption[] }) {
               <select
                 value={requestId ?? ""}
                 onChange={(e) => setRequestId(e.target.value || undefined)}
-                className="h-9 rounded-lg border bg-background px-2"
+                className="bg-background h-9 rounded-lg border px-2"
               >
                 <option value="">—</option>
                 {tasks.map((r) => (
@@ -263,11 +263,7 @@ export function AttendancePanel({ tasks }: { tasks: TaskOption[] }) {
   );
 }
 
-function BigButton({
-  icon: Icon,
-  children,
-  ...props
-}: React.ComponentProps<typeof Button> & { icon: typeof LogIn }) {
+function BigButton({ icon: Icon, children, ...props }: React.ComponentProps<typeof Button> & { icon: typeof LogIn }) {
   return (
     <motion.div whileTap={{ scale: 0.96 }} whileHover={{ y: -2 }}>
       <Button size="lg" className="h-16 w-full rounded-2xl text-lg font-bold shadow-lg" {...props}>
