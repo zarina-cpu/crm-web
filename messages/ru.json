@@ -1,0 +1,202 @@
+{
+  "app": {
+    "name": "Офис-CRM",
+    "description": "Сотрудники, клиенты, заявки и учёт рабочего времени веб-студии",
+    "demo": "Демо-режим: все люди и компании вымышленные"
+  },
+  "nav": {
+    "home": "Главная",
+    "attendance": "Отметка",
+    "employees": "Сотрудники",
+    "clients": "Клиенты",
+    "requests": "Заявки",
+    "office": "План офиса",
+    "map": "Карта",
+    "reports": "Отчёты",
+    "settings": "Настройки",
+    "menu": "Меню"
+  },
+  "status": {
+    "off": "Не на работе",
+    "out": "Вне офиса",
+    "in": "В офисе"
+  },
+  "reason": {
+    "lunch": "Обед",
+    "task": "Выезд на заявку",
+    "personal": "Личное",
+    "day_end": "Конец дня"
+  },
+  "theme": {
+    "toggle": "Сменить тему",
+    "light": "Светлая",
+    "dark": "Тёмная",
+    "system": "Как в системе"
+  },
+  "locale": {
+    "label": "Язык",
+    "ru": "Русский",
+    "uz": "Oʻzbekcha"
+  },
+  "common": {
+    "search": "Поиск",
+    "all": "Все",
+    "since": "с {time}",
+    "minutes": "{count, plural, one {# минута} few {# минуты} many {# минут} other {# минуты}}",
+    "noData": "Нет данных",
+    "workplace": "Место",
+    "updated": "Обновлено в {time}",
+    "comingSoon": "Появится, когда подключим базу данных"
+  },
+  "home": {
+    "greeting": "Офис сегодня",
+    "subtitle": "Кто где работает — в реальном времени",
+    "inOffice": "В офисе",
+    "outOffice": "Вне офиса",
+    "offWork": "Не на работе",
+    "lateToday": "Опоздали сегодня",
+    "lateBy": "на {minutes} мин, приход в {time}",
+    "openRequests": "Открытые заявки",
+    "nobodyLate": "Сегодня никто не опоздал",
+    "scrollHint": "Листайте вниз"
+  },
+  "attendance": {
+    "title": "Отметка",
+    "subtitle": "Время отметки ставит сервер, не ваш телефон",
+    "currentStatus": "Ваш статус",
+    "checkIn": "Пришёл",
+    "exit": "Вышел",
+    "return": "Вернулся",
+    "chooseReason": "Почему выходите?",
+    "chooseRequest": "На какую заявку?",
+    "cancel": "Отмена",
+    "confirm": "Подтвердить",
+    "geofenceOk": "Вы в офисе ({distance} м от центра)",
+    "geofenceFail": "Вы вне офиса (≈{distance} м). Подойдите ближе",
+    "geoDenied": "Разрешите доступ к геолокации в настройках браузера, без него отметиться нельзя",
+    "geoChecking": "Проверяем, что вы в офисе…",
+    "onTime": "Вы пришли вовремя",
+    "late": "Опоздание: {minutes} мин",
+    "dayClosed": "Рабочий день завершён",
+    "history": "Сегодня",
+    "empty": "Отметок ещё нет",
+    "demoNote": "Демо: состояние хранится только в этой вкладке",
+    "demoGeo": "Демо: считать, что я в офисе",
+    "events": {
+      "check_in": "Пришёл",
+      "exit": "Вышел: {reason}",
+      "return": "Вернулся",
+      "day_end": "Конец дня"
+    }
+  },
+  "employees": {
+    "title": "Сотрудники",
+    "subtitle": "{count} человек в команде",
+    "name": "Имя",
+    "position": "Должность",
+    "department": "Отдел",
+    "phone": "Телефон",
+    "status": "Статус",
+    "searchPlaceholder": "Имя, должность или отдел"
+  },
+  "clients": {
+    "title": "Клиенты",
+    "subtitle": "Компании, с которыми мы работаем",
+    "contact": "Контакт",
+    "address": "Адрес",
+    "requests": "{count, plural, one {# заявка} few {# заявки} many {# заявок} other {# заявки}}"
+  },
+  "requests": {
+    "title": "Заявки",
+    "subtitle": "Задачи от клиентов",
+    "number": "№",
+    "client": "Клиент",
+    "assignee": "Исполнитель",
+    "due": "Срок",
+    "priority": "Приоритет",
+    "statuses": {
+      "new": "Новая",
+      "in_progress": "В работе",
+      "done": "Выполнена",
+      "cancelled": "Отменена"
+    },
+    "priorities": {
+      "low": "Низкий",
+      "normal": "Обычный",
+      "high": "Высокий"
+    }
+  },
+  "office": {
+    "title": "План офиса",
+    "subtitle": "Наведите на место, чтобы увидеть, кто там сидит",
+    "free": "Свободно",
+    "legend": "Обозначения",
+    "zones": {
+      "dev": "Разработка",
+      "design": "Дизайн",
+      "pm": "Менеджеры",
+      "meeting": "Переговорная",
+      "kitchen": "Кухня"
+    }
+  },
+  "map": {
+    "title": "Карта",
+    "subtitle": "Где сейчас сотрудники вне офиса",
+    "office": "Офис",
+    "loading": "Загружаем карту…",
+    "attribution": "Карта: OpenFreeMap, данные © OpenStreetMap"
+  },
+  "reports": {
+    "title": "Отчёты",
+    "subtitle": "Выгрузка учёта времени в Excel",
+    "from": "С",
+    "to": "По",
+    "download": "Скачать Excel",
+    "sheets": "В файле три листа: «Дни», «Итоги» и «Выходы»",
+    "excel": {
+      "days": "Дни",
+      "totals": "Итоги",
+      "exits": "Выходы",
+      "date": "Дата",
+      "employee": "Сотрудник",
+      "department": "Отдел",
+      "checkIn": "Приход",
+      "checkOut": "Уход",
+      "late": "Опоздание",
+      "lateMinutes": "Мин. опоздания",
+      "inOffice": "В офисе",
+      "outOffice": "Вне офиса",
+      "lunch": "Обед",
+      "task": "Выезды",
+      "personal": "Личное",
+      "note": "Примечание",
+      "noCheckout": "Уход не отмечен",
+      "yes": "Да",
+      "no": "Нет",
+      "total": "Итого",
+      "workDays": "Рабочих дней",
+      "lateCount": "Опозданий (раз)",
+      "lateSum": "Опозданий (мин)",
+      "avgCheckIn": "Средний приход",
+      "hoursIn": "Часов в офисе",
+      "hoursOut": "Часов вне офиса",
+      "taskCount": "Выездов (раз)",
+      "missingCheckouts": "Дней без ухода",
+      "left": "Вышел",
+      "returned": "Вернулся",
+      "duration": "Длительность",
+      "reason": "Причина",
+      "request": "Заявка"
+    }
+  },
+  "settings": {
+    "title": "Настройки",
+    "subtitle": "Офис, геозона и рабочее время",
+    "workStart": "Начало рабочего дня",
+    "grace": "Допуск на опоздание",
+    "geofence": "Радиус геозоны",
+    "timezone": "Часовой пояс",
+    "weekend": "Выходные",
+    "weekendDays": "Суббота, воскресенье"
+  }
+}

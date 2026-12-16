@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# шаблон переменных хранится в git
+!.env.example
+
+# копируется из node_modules скриптом scripts/copy-maplibre-worker.mjs
+/public/maplibre/

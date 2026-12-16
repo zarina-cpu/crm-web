@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Скопированный воркер карты MapLibre (минифицированный чужой код).
+    "public/maplibre/**",
   ]),
 ]);
 

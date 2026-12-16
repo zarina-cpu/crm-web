@@ -1,0 +1,202 @@
+{
+  "app": {
+    "name": "Ofis-CRM",
+    "description": "Veb-studiya xodimlari, mijozlar, arizalar va ish vaqti hisobi",
+    "demo": "Demo rejim: barcha odamlar va kompaniyalar toʻqima"
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "attendance": "Davomat",
+    "employees": "Xodimlar",
+    "clients": "Mijozlar",
+    "requests": "Arizalar",
+    "office": "Ofis rejasi",
+    "map": "Xarita",
+    "reports": "Hisobotlar",
+    "settings": "Sozlamalar",
+    "menu": "Menyu"
+  },
+  "status": {
+    "off": "Ishda emas",
+    "out": "Ofisdan tashqarida",
+    "in": "Ofisda"
+  },
+  "reason": {
+    "lunch": "Tushlik",
+    "task": "Ariza boʻyicha chiqish",
+    "personal": "Shaxsiy",
+    "day_end": "Ish kuni tugadi"
+  },
+  "theme": {
+    "toggle": "Mavzuni almashtirish",
+    "light": "Yorugʻ",
+    "dark": "Qorongʻi",
+    "system": "Tizimdagidek"
+  },
+  "locale": {
+    "label": "Til",
+    "ru": "Русский",
+    "uz": "Oʻzbekcha"
+  },
+  "common": {
+    "search": "Qidirish",
+    "all": "Hammasi",
+    "since": "{time} dan",
+    "minutes": "{count} daqiqa",
+    "noData": "Maʼlumot yoʻq",
+    "workplace": "Joy",
+    "updated": "{time} da yangilandi",
+    "comingSoon": "Maʼlumotlar bazasi ulanganda paydo boʻladi"
+  },
+  "home": {
+    "greeting": "Bugun ofisda",
+    "subtitle": "Kim qayerda ishlayapti — real vaqtda",
+    "inOffice": "Ofisda",
+    "outOffice": "Ofisdan tashqarida",
+    "offWork": "Ishda emas",
+    "lateToday": "Bugun kechikkanlar",
+    "lateBy": "{minutes} daqiqa, {time} da keldi",
+    "openRequests": "Ochiq arizalar",
+    "nobodyLate": "Bugun hech kim kechikmadi",
+    "scrollHint": "Pastga aylantiring"
+  },
+  "attendance": {
+    "title": "Davomat",
+    "subtitle": "Belgilash vaqtini telefoningiz emas, server qoʻyadi",
+    "currentStatus": "Sizning holatingiz",
+    "checkIn": "Keldim",
+    "exit": "Chiqdim",
+    "return": "Qaytdim",
+    "chooseReason": "Nega chiqyapsiz?",
+    "chooseRequest": "Qaysi ariza boʻyicha?",
+    "cancel": "Bekor qilish",
+    "confirm": "Tasdiqlash",
+    "geofenceOk": "Siz ofisdasiz (markazdan {distance} m)",
+    "geofenceFail": "Siz ofisdan tashqaridasiz (≈{distance} m). Yaqinroq keling",
+    "geoDenied": "Brauzer sozlamalarida geolokatsiyaga ruxsat bering, usiz belgilab boʻlmaydi",
+    "geoChecking": "Ofisda ekaningizni tekshiryapmiz…",
+    "onTime": "Siz oʻz vaqtida keldingiz",
+    "late": "Kechikish: {minutes} daqiqa",
+    "dayClosed": "Ish kuni yakunlandi",
+    "history": "Bugun",
+    "empty": "Hali belgilar yoʻq",
+    "demoNote": "Demo: holat faqat shu oynada saqlanadi",
+    "demoGeo": "Demo: men ofisdaman deb hisoblash",
+    "events": {
+      "check_in": "Keldi",
+      "exit": "Chiqdi: {reason}",
+      "return": "Qaytdi",
+      "day_end": "Ish kuni tugadi"
+    }
+  },
+  "employees": {
+    "title": "Xodimlar",
+    "subtitle": "Jamoada {count} kishi",
+    "name": "Ism",
+    "position": "Lavozim",
+    "department": "Boʻlim",
+    "phone": "Telefon",
+    "status": "Holat",
+    "searchPlaceholder": "Ism, lavozim yoki boʻlim"
+  },
+  "clients": {
+    "title": "Mijozlar",
+    "subtitle": "Biz ishlaydigan kompaniyalar",
+    "contact": "Aloqa",
+    "address": "Manzil",
+    "requests": "{count} ta ariza"
+  },
+  "requests": {
+    "title": "Arizalar",
+    "subtitle": "Mijozlardan kelgan vazifalar",
+    "number": "№",
+    "client": "Mijoz",
+    "assignee": "Ijrochi",
+    "due": "Muddat",
+    "priority": "Muhimlik",
+    "statuses": {
+      "new": "Yangi",
+      "in_progress": "Jarayonda",
+      "done": "Bajarildi",
+      "cancelled": "Bekor qilindi"
+    },
+    "priorities": {
+      "low": "Past",
+      "normal": "Oddiy",
+      "high": "Yuqori"
+    }
+  },
+  "office": {
+    "title": "Ofis rejasi",
+    "subtitle": "Kim oʻtirganini koʻrish uchun joy ustiga olib boring",
+    "free": "Boʻsh",
+    "legend": "Belgilar",
+    "zones": {
+      "dev": "Dasturlash",
+      "design": "Dizayn",
+      "pm": "Menejerlar",
+      "meeting": "Majlislar xonasi",
+      "kitchen": "Oshxona"
+    }
+  },
+  "map": {
+    "title": "Xarita",
+    "subtitle": "Ofisdan tashqaridagi xodimlar hozir qayerda",
+    "office": "Ofis",
+    "loading": "Xarita yuklanmoqda…",
+    "attribution": "Xarita: OpenFreeMap, maʼlumotlar © OpenStreetMap"
+  },
+  "reports": {
+    "title": "Hisobotlar",
+    "subtitle": "Ish vaqti hisobini Excelga yuklash",
+    "from": "Dan",
+    "to": "Gacha",
+    "download": "Excelni yuklab olish",
+    "sheets": "Faylda uchta varaq bor: «Kunlar», «Jami» va «Chiqishlar»",
+    "excel": {
+      "days": "Kunlar",
+      "totals": "Jami",
+      "exits": "Chiqishlar",
+      "date": "Sana",
+      "employee": "Xodim",
+      "department": "Boʻlim",
+      "checkIn": "Kelish",
+      "checkOut": "Ketish",
+      "late": "Kechikish",
+      "lateMinutes": "Kechikish (daq.)",
+      "inOffice": "Ofisda",
+      "outOffice": "Ofisdan tashqarida",
+      "lunch": "Tushlik",
+      "task": "Chiqishlar",
+      "personal": "Shaxsiy",
+      "note": "Izoh",
+      "noCheckout": "Ketish belgilanmagan",
+      "yes": "Ha",
+      "no": "Yoʻq",
+      "total": "Jami",
+      "workDays": "Ish kunlari",
+      "lateCount": "Kechikishlar (marta)",
+      "lateSum": "Kechikishlar (daq.)",
+      "avgCheckIn": "Oʻrtacha kelish",
+      "hoursIn": "Ofisdagi soatlar",
+      "hoursOut": "Tashqaridagi soatlar",
+      "taskCount": "Arizaga chiqishlar (marta)",
+      "missingCheckouts": "Ketish belgilanmagan kunlar",
+      "left": "Chiqdi",
+      "returned": "Qaytdi",
+      "duration": "Davomiyligi",
+      "reason": "Sabab",
+      "request": "Ariza"
+    }
+  },
+  "settings": {
+    "title": "Sozlamalar",
+    "subtitle": "Ofis, geozona va ish vaqti",
+    "workStart": "Ish kuni boshlanishi",
+    "grace": "Kechikishga ruxsat",
+    "geofence": "Geozona radiusi",
+    "timezone": "Vaqt mintaqasi",
+    "weekend": "Dam olish kunlari",
+    "weekendDays": "Shanba, yakshanba"
+  }
+}

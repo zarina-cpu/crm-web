@@ -1,0 +1,37 @@
+import { Clock, Globe, MapPin, Timer, CalendarOff } from "lucide-react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { PageShell } from "@/components/page-shell";
+import { DEFAULT_OFFICE } from "@/lib/office-settings";
+
+export default async function SettingsPage({ params }: PageProps<"/[locale]/settings">) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations();
+
+  const items = [
+    { icon: Clock, label: t("settings.workStart"), value: DEFAULT_OFFICE.workStart },
+    { icon: Timer, label: t("settings.grace"), value: t("common.minutes", { count: DEFAULT_OFFICE.graceMinutes }) },
+    { icon: MapPin, label: t("settings.geofence"), value: `${DEFAULT_OFFICE.geofenceRadiusM} m` },
+    { icon: Globe, label: t("settings.timezone"), value: DEFAULT_OFFICE.timezone },
+    { icon: CalendarOff, label: t("settings.weekend"), value: t("settings.weekendDays") },
+  ];
+
+  return (
+    <PageShell title={t("settings.title")} subtitle={t("settings.subtitle")}>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map(({ icon: Icon, label, value }) => (
+          <div key={label} className="glass reveal-on-scroll flex items-center gap-4 rounded-2xl p-5">
+            <span className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary">
+              <Icon className="size-5" />
+            </span>
+            <div>
+              <div className="text-sm text-muted-foreground">{label}</div>
+              <div className="font-heading text-xl font-bold">{value}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-6 text-sm text-muted-foreground">{t("common.comingSoon")}</p>
+    </PageShell>
+  );
+}
