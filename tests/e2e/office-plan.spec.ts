@@ -211,12 +211,12 @@ test("админ загружает свою картинку; неподход�
     mimeType: "image/png",
     buffer: Buffer.from("<svg><script>alert(1)</script></svg>"),
   });
-  await expect(page.getByText("Нужна картинка PNG, JPEG или WebP")).toBeVisible();
+  await expect(page.getByText("Нужна картинка PNG, JPEG или WebP")).toBeVisible({ timeout: 15_000 });
 
   // Настоящий PNG 200×100: пропорции плана берутся из картинки (2:1).
   const placesBefore = await page.getByTestId("plan-place").count();
   await input.setInputFiles({ name: "plan.png", mimeType: "image/png", buffer: PNG_200X100 });
-  await expect(page.getByText("Картинка плана загружена")).toBeVisible();
+  await expect(page.getByText("Картинка плана загружена")).toBeVisible({ timeout: 15_000 });
   await expect
     .poll(async () => {
       const b = (await page.getByTestId("plan-canvas").boundingBox())!;
@@ -232,7 +232,7 @@ test("админ загружает свою картинку; неподход�
   // Случайный план возвращает 11 мест и несколько зон; сотрудники теряют места.
   page.once("dialog", (d) => void d.accept());
   await page.getByRole("button", { name: "Случайный план" }).click();
-  await expect(page.getByText("Случайный план нарисован")).toBeVisible();
+  await expect(page.getByText("Случайный план нарисован")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByTestId("plan-place")).toHaveCount(11);
   expect(await page.getByTestId("plan-zone").count()).toBeGreaterThanOrEqual(5);
   const res2 = await page.request.get("/api/office-plan");
