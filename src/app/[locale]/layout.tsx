@@ -6,6 +6,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/site-header";
+import { CheckInBanner } from "@/features/attendance/check-in-card";
+import { getTodayState } from "@/features/attendance/queries";
+import { geofenceEnforced } from "@/lib/geofence-mode";
 import { getCurrentUser } from "@/lib/session";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -31,6 +34,15 @@ async function HeaderWithUser() {
   return <SiteHeader user={user ? { name: user.name, role: user.role } : null} />;
 }
 
+/** Напоминание об отметке прихода на всех страницах, пока сотрудник не нажал «Я пришёл». */
+async function CheckInReminder() {
+  const user = await getCurrentUser();
+  if (!user?.employeeId) return null;
+  const state = await getTodayState(user.employeeId);
+  if (!state || state.day) return null;
+  return <CheckInBanner workplace={state.workplace} geofence={geofenceEnforced()} />;
+}
+
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -44,6 +56,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <Providers>
             <Suspense fallback={<SiteHeader user="loading" />}>
               <HeaderWithUser />
+            </Suspense>
+            <Suspense fallback={null}>
+              <CheckInReminder />
             </Suspense>
             <main className="flex-1">{children}</main>
             <footer className="text-muted-foreground py-6 text-center text-xs">{t("demo")}</footer>

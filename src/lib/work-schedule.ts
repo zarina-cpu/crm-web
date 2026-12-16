@@ -42,7 +42,11 @@ function formatter(timeZone: string) {
 
 /** Дата и время момента `at` по часам офиса (через встроенный Intl, без внешних библиотек). */
 export function officeTimeParts(at: Date, settings: OfficeSettings = DEFAULT_OFFICE): OfficeTimeParts {
-  const parts = Object.fromEntries(formatter(settings.timezone).formatToParts(at).map((p) => [p.type, p.value]));
+  const parts = Object.fromEntries(
+    formatter(settings.timezone)
+      .formatToParts(at)
+      .map((p) => [p.type, p.value]),
+  );
   return {
     year: Number(parts.year),
     month: Number(parts.month),

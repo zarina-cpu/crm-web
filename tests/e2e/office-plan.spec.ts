@@ -93,8 +93,8 @@ test("сотрудник видит план в режиме просмотра:
     .toBe(true);
   await expect(page.getByRole("toolbar")).toHaveCount(0);
   await page.getByRole("button", { name: /^02: Тимур Каримов/ }).hover();
-  await expect(page.getByText("Тимур Каримов").first()).toBeVisible();
-  await expect(page.getByText("ПК-02")).toBeVisible();
+  await expect(page.locator("aside").getByText("Тимур Каримов")).toBeVisible();
+  await expect(page.locator("aside").getByText("ПК-02")).toBeVisible();
   // Картинка загружается только вошедшим; загружать нельзя.
   expect((await page.request.get("/api/office-plan")).status()).toBe(200);
   const forbidden = await page.request.post("/api/office-plan", {
@@ -205,13 +205,15 @@ test("админ загружает свою картинку; неподход�
   await page.goto("/ru/office");
   const input = page.getByLabel("Загрузить картинку", { exact: true });
 
-  // Чужой файл под видом PNG.
-  await input.setInputFiles({
-    name: "fake.png",
-    mimeType: "image/png",
-    buffer: Buffer.from("<svg><script>alert(1)</script></svg>"),
-  });
-  await expect(page.getByText("Нужна картинка PNG, JPEG или WebP")).toBeVisible({ timeout: 15_000 });
+  // Чужой файл под видом PNG. Повторяем, пока страница не «оживёт» (гидратация React) после загрузки.
+  await expect(async () => {
+    await input.setInputFiles({
+      name: "fake.png",
+      mimeType: "image/png",
+      buffer: Buffer.from("<svg><script>alert(1)</script></svg>"),
+    });
+    await expect(page.getByText("Нужна картинка PNG, JPEG или WebP")).toBeVisible({ timeout: 3000 });
+  }).toPass({ timeout: 20_000 });
 
   // Настоящий PNG 200×100: пропорции плана берутся из картинки (2:1).
   const placesBefore = await page.getByTestId("plan-place").count();

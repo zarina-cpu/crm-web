@@ -11,7 +11,7 @@ export function LocaleSwitcher() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label={t("label")} className="flex rounded-full border bg-background/50 p-0.5 text-xs font-semibold">
+    <nav aria-label={t("label")} className="bg-background/50 flex rounded-full border p-0.5 text-xs font-semibold">
       {routing.locales.map((l) => (
         <Link
           key={l}

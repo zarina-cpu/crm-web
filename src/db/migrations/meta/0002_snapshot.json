@@ -111,12 +111,8 @@
           "name": "account_user_id_user_id_fk",
           "tableFrom": "account",
           "tableTo": "user",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -184,9 +180,7 @@
         "agent_tokens_token_hash_unique": {
           "name": "agent_tokens_token_hash_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "token_hash"
-          ]
+          "columns": ["token_hash"]
         }
       },
       "policies": {},
@@ -302,12 +296,8 @@
           "name": "attendance_events_work_day_id_work_days_id_fk",
           "tableFrom": "attendance_events",
           "tableTo": "work_days",
-          "columnsFrom": [
-            "work_day_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["work_day_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -315,12 +305,8 @@
           "name": "attendance_events_employee_id_employees_id_fk",
           "tableFrom": "attendance_events",
           "tableTo": "employees",
-          "columnsFrom": [
-            "employee_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["employee_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -328,12 +314,8 @@
           "name": "attendance_events_request_id_requests_id_fk",
           "tableFrom": "attendance_events",
           "tableTo": "requests",
-          "columnsFrom": [
-            "request_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["request_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -341,12 +323,8 @@
           "name": "attendance_events_created_by_user_id_fk",
           "tableFrom": "attendance_events",
           "tableTo": "user",
-          "columnsFrom": [
-            "created_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["created_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -354,12 +332,8 @@
           "name": "attendance_events_corrected_by_user_id_fk",
           "tableFrom": "attendance_events",
           "tableTo": "user",
-          "columnsFrom": [
-            "corrected_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["corrected_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -437,12 +411,8 @@
           "name": "audit_log_user_id_user_id_fk",
           "tableFrom": "audit_log",
           "tableTo": "user",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -660,12 +630,8 @@
           "name": "employees_department_id_departments_id_fk",
           "tableFrom": "employees",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -673,12 +639,8 @@
           "name": "employees_workplace_id_workplaces_id_fk",
           "tableFrom": "employees",
           "tableTo": "workplaces",
-          "columnsFrom": [
-            "workplace_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["workplace_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -766,12 +728,8 @@
           "name": "location_points_work_day_id_work_days_id_fk",
           "tableFrom": "location_points",
           "tableTo": "work_days",
-          "columnsFrom": [
-            "work_day_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["work_day_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -779,12 +737,8 @@
           "name": "location_points_employee_id_employees_id_fk",
           "tableFrom": "location_points",
           "tableTo": "employees",
-          "columnsFrom": [
-            "employee_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["employee_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1088,12 +1042,8 @@
           "name": "requests_client_id_clients_id_fk",
           "tableFrom": "requests",
           "tableTo": "clients",
-          "columnsFrom": [
-            "client_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["client_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1101,12 +1051,8 @@
           "name": "requests_assignee_id_employees_id_fk",
           "tableFrom": "requests",
           "tableTo": "employees",
-          "columnsFrom": [
-            "assignee_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["assignee_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -1116,9 +1062,7 @@
         "requests_number_unique": {
           "name": "requests_number_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "number"
-          ]
+          "columns": ["number"]
         }
       },
       "policies": {},
@@ -1202,12 +1146,8 @@
           "name": "session_user_id_user_id_fk",
           "tableFrom": "session",
           "tableTo": "user",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1217,9 +1157,7 @@
         "session_token_unique": {
           "name": "session_token_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "token"
-          ]
+          "columns": ["token"]
         }
       },
       "policies": {},
@@ -1316,12 +1254,8 @@
           "name": "user_employee_id_employees_id_fk",
           "tableFrom": "user",
           "tableTo": "employees",
-          "columnsFrom": [
-            "employee_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["employee_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -1331,16 +1265,12 @@
         "user_email_unique": {
           "name": "user_email_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "email"
-          ]
+          "columns": ["email"]
         },
         "user_username_unique": {
           "name": "user_username_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "username"
-          ]
+          "columns": ["username"]
         }
       },
       "policies": {},
@@ -1495,12 +1425,8 @@
           "name": "work_days_employee_id_employees_id_fk",
           "tableFrom": "work_days",
           "tableTo": "employees",
-          "columnsFrom": [
-            "employee_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["employee_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1548,9 +1474,7 @@
         "workplaces_code_unique": {
           "name": "workplaces_code_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "code"
-          ]
+          "columns": ["code"]
         }
       },
       "policies": {},
@@ -1562,57 +1486,32 @@
     "public.attendance_event_type": {
       "name": "attendance_event_type",
       "schema": "public",
-      "values": [
-        "check_in",
-        "exit",
-        "return",
-        "day_end",
-        "auto_close"
-      ]
+      "values": ["check_in", "exit", "return", "day_end", "auto_close"]
     },
     "public.exit_reason": {
       "name": "exit_reason",
       "schema": "public",
-      "values": [
-        "lunch",
-        "task",
-        "personal"
-      ]
+      "values": ["lunch", "task", "personal"]
     },
     "public.locale": {
       "name": "locale",
       "schema": "public",
-      "values": [
-        "ru",
-        "uz"
-      ]
+      "values": ["ru", "uz"]
     },
     "public.request_status": {
       "name": "request_status",
       "schema": "public",
-      "values": [
-        "new",
-        "assigned",
-        "in_progress",
-        "done"
-      ]
+      "values": ["new", "assigned", "in_progress", "done"]
     },
     "public.role": {
       "name": "role",
       "schema": "public",
-      "values": [
-        "admin",
-        "employee"
-      ]
+      "values": ["admin", "employee"]
     },
     "public.employee_status": {
       "name": "employee_status",
       "schema": "public",
-      "values": [
-        "off",
-        "out",
-        "in"
-      ]
+      "values": ["off", "out", "in"]
     }
   },
   "schemas": {},
