@@ -36,6 +36,8 @@ async function main() {
     s.user,
     s.employees,
     s.workplaces,
+    s.officeZones,
+    s.officePlan,
     s.departments,
     s.office,
     s.agentTokens,
@@ -57,10 +59,10 @@ async function main() {
     .returning();
   const depId = Object.fromEntries(depKeys.map((k, i) => [k, deps[i].id]));
 
-  const places = await db
-    .insert(s.workplaces)
-    .values(demo.workplaces.map((w) => ({ code: w.code, zone: w.zone, x: w.x, y: w.y, width: w.w, height: w.h })))
-    .returning();
+  // План офиса: случайная картинка, зоны и 11 рабочих мест (ПК-01…ПК-11).
+  const { applyGeneratedPlan } = await import("../features/office/service");
+  await applyGeneratedPlan(Math.floor(Math.random() * 2 ** 31));
+  const places = await db.select().from(s.workplaces);
   const placeId = Object.fromEntries(places.map((p) => [p.code, p.id]));
 
   // Люди — через тот же код, что и форма админа: пароль хешируется, в базе только хеш.

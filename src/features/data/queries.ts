@@ -1,7 +1,7 @@
 import "server-only";
 import { and, asc, count, desc, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { clients, departments, employees, locationPoints, requests, user, workDays, workplaces } from "@/db/schema";
+import { clients, departments, employees, locationPoints, officePlan, officeZones, requests, user, workDays, workplaces } from "@/db/schema";
 import type { ExitReason, Status } from "@/lib/attendance";
 import type { CurrentUser } from "@/lib/session";
 
@@ -69,17 +69,22 @@ export async function listDepartments() {
 
 export async function listWorkplaces() {
   return getDb()
-    .select({
-      id: workplaces.id,
-      code: workplaces.code,
-      zone: workplaces.zone,
-      x: workplaces.x,
-      y: workplaces.y,
-      w: workplaces.width,
-      h: workplaces.height,
-    })
+    .select({ id: workplaces.id, code: workplaces.code, computerCode: workplaces.computerCode, x: workplaces.x, y: workplaces.y })
     .from(workplaces)
     .orderBy(asc(workplaces.code));
+}
+
+/** Картинка плана без самих байтов: версия нужна, чтобы браузер перезагрузил картинку после замены. */
+export async function getOfficePlan() {
+  const [row] = await getDb()
+    .select({ width: officePlan.width, height: officePlan.height, mime: officePlan.mime, updatedAt: officePlan.updatedAt })
+    .from(officePlan)
+    .limit(1);
+  return row ? { width: row.width, height: row.height, version: row.updatedAt.getTime() } : null;
+}
+
+export async function listZones() {
+  return getDb().select().from(officeZones).orderBy(asc(officeZones.kind));
 }
 
 export type WorkplaceOption = Awaited<ReturnType<typeof listWorkplaces>>[number];

@@ -1,6 +1,7 @@
 /** Схема базы данных. Описание полей — SPEC.md, раздел 1. */
 import {
   boolean,
+  customType,
   date,
   doublePrecision,
   index,
@@ -33,14 +34,46 @@ export const departments = pgTable("departments", {
   nameUz: text("name_uz").notNull(),
 });
 
+/** Двоичные данные (картинка плана офиса). */
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({
+  dataType: () => "bytea",
+});
+
+/**
+ * Рабочее место на плане. x и y — центр метки в долях картинки (0…1),
+ * поэтому метка остаётся на своём месте при любом размере картинки на экране.
+ */
 export const workplaces = pgTable("workplaces", {
   id: id(),
+  /** Номер места, например «01». */
   code: text("code").notNull().unique(),
-  zone: text("zone").notNull(),
+  /** Номер компьютера, например «ПК-01». */
+  computerCode: text("computer_code"),
   x: real("x").notNull(),
   y: real("y").notNull(),
-  width: real("width").notNull(),
-  height: real("height").notNull(),
+});
+
+/** Картинка плана офиса: одна запись на весь офис. */
+export const officePlan = pgTable("office_plan", {
+  id: id(),
+  image: bytea("image").notNull(),
+  mime: text("mime").notNull(),
+  /** Размер картинки в пикселях: нужен только для пропорций на экране. */
+  width: integer("width").notNull(),
+  height: integer("height").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Прямоугольная зона на плане (кухня, переговорная…); границы — в долях картинки (0…1). */
+export const officeZones = pgTable("office_zones", {
+  id: id(),
+  kind: text("kind").notNull(),
+  /** Своё название; если пусто — показывается название вида зоны. */
+  name: text("name"),
+  x: real("x").notNull(),
+  y: real("y").notNull(),
+  w: real("w").notNull(),
+  h: real("h").notNull(),
 });
 
 export const employees = pgTable("employees", {

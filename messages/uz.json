@@ -184,15 +184,77 @@
   },
   "office": {
     "title": "Ofis rejasi",
-    "subtitle": "Kim oʻtirganini koʻrish uchun joy ustiga olib boring",
+    "subtitle": "Kim oʻtirganini koʻrish uchun joy ustiga boring",
+    "subtitleAdmin": "Oʻzgartirish uchun rejadan joy yoki zonani tanlang. Belgilarni sudrash mumkin.",
     "free": "Boʻsh",
     "legend": "Belgilar",
-    "zones": {
-      "dev": "Dasturlash",
-      "design": "Dizayn",
-      "pm": "Menejerlar",
-      "meeting": "Majlislar xonasi",
-      "kitchen": "Oshxona"
+    "imageAlt": "Ofis rejasi",
+    "toolbar": "Reja asboblari",
+    "placeLabel": "{code}-joy",
+    "count": "Joylar: {places}, zonalar: {zones}",
+    "save": "Saqlash",
+    "tools": {
+      "select": "Tanlash",
+      "place": "Joy qoʻyish",
+      "zone": "Zona chizish"
+    },
+    "hints": {
+      "select": "Oʻzgartirish uchun joy yoki zonaga bosing. Joy belgisini sudrash mumkin.",
+      "place": "Reja ustida stol turgan joyga bosing: ish joyi paydo boʻladi.",
+      "zone": "Zona turini tanlang va reja ustida toʻgʻri toʻrtburchak chizing."
+    },
+    "upload": "Rasm yuklash",
+    "uploaded": "Reja rasmi yuklandi",
+    "random": "Tasodifiy reja",
+    "randomDone": "Tasodifiy reja chizildi",
+    "randomConfirm": "Tasodifiy reja chizilsinmi? Joriy rasm, zonalar va ish joylari almashtiriladi, xodimlarni qaytadan joylashtirish kerak boʻladi.",
+    "noPlan": "Ofis rejasi hali yuklanmagan",
+    "noPlanAdmin": "Reja hali yoʻq: rasm yuklang yoki “Tasodifiy reja” tugmasini bosing.",
+    "place": {
+      "title": "Ish joyi",
+      "code": "Joy raqami",
+      "computer": "Kompyuter raqami",
+      "employee": "Xodim",
+      "noEmployee": "Hech kim",
+      "at": "({code}-joy)",
+      "delete": "Joyni oʻchirish",
+      "deleteConfirm": "{code}-joy oʻchirilsinmi?",
+      "added": "Joy qoʻshildi",
+      "saved": "Joy saqlandi",
+      "deleted": "Joy oʻchirildi"
+    },
+    "zone": {
+      "title": "Zona",
+      "kind": "Zona turi",
+      "name": "Oʻz nomi",
+      "nameHint": "Majburiy emas. Boʻsh boʻlsa — zona turi nomi.",
+      "delete": "Zonani oʻchirish",
+      "added": "Zona qoʻshildi",
+      "saved": "Zona saqlandi",
+      "deleted": "Zona oʻchirildi"
+    },
+    "zoneKinds": {
+      "reception": "Resepshn",
+      "kitchen": "Oshxona",
+      "meeting": "Yigʻilish xonasi",
+      "restroom": "Hojatxona",
+      "server": "Server xonasi",
+      "lounge": "Dam olish zonasi",
+      "storage": "Ombor",
+      "manager": "Rahbar xonasi",
+      "copy": "Chop etish va nusxalash",
+      "phone": "Telefon kabinasi",
+      "other": "Boshqa"
+    },
+    "errors": {
+      "required": "Maydonlarni tekshiring",
+      "codeTaken": "Bunday joy raqami allaqachon bor",
+      "forbidden": "Bu amal faqat adminga ochiq",
+      "notFound": "Topilmadi — sahifani yangilang",
+      "size": "Zona juda kichik yoki reja chegarasidan chiqib ketdi",
+      "unknown": "Saqlab boʻlmadi, qayta urinib koʻring",
+      "uploadType": "PNG, JPEG yoki WebP rasm kerak",
+      "uploadSize": "Fayl juda katta: 5 MB gacha"
     }
   },
   "map": {

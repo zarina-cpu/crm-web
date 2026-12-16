@@ -2,23 +2,51 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { PageShell } from "@/components/page-shell";
 import { PageSkeleton } from "@/components/page-skeleton";
-import { listEmployees, listWorkplaces } from "@/features/data/queries";
+import { getOfficePlan, listEmployees, listWorkplaces, listZones } from "@/features/data/queries";
 import { OfficePlan, type PlanPlace } from "@/features/office/office-plan";
 import { requireUser } from "@/lib/session";
 
 async function Content({ locale }: { locale: string }) {
-  await requireUser(locale);
-  const [places, people] = await Promise.all([listWorkplaces(), listEmployees()]);
+  const user = await requireUser(locale);
+  const [image, places, zones, people] = await Promise.all([
+    getOfficePlan(),
+    listWorkplaces(),
+    listZones(),
+    listEmployees(),
+  ]);
   const plan: PlanPlace[] = places.map((w) => {
     const e = people.find((p) => p.workplaceId === w.id);
     return {
-      ...w,
+      id: w.id,
+      code: w.code,
+      computerCode: w.computerCode,
+      x: w.x,
+      y: w.y,
       occupant: e
-        ? { name: `${e.firstName} ${e.lastName}`, position: e.position, status: e.status, reason: e.statusReason }
+        ? {
+            id: e.id,
+            name: `${e.firstName} ${e.lastName}`,
+            position: e.position,
+            status: e.status,
+            reason: e.statusReason,
+          }
         : null,
     };
   });
-  return <OfficePlan workplaces={plan} />;
+  const employees = people.map((e) => ({
+    id: e.id,
+    name: `${e.firstName} ${e.lastName}`,
+    workplaceCode: e.workplaceCode,
+  }));
+  return (
+    <OfficePlan
+      image={image}
+      places={plan}
+      zones={zones.map((z) => ({ id: z.id, kind: z.kind, name: z.name, x: z.x, y: z.y, w: z.w, h: z.h }))}
+      employees={employees}
+      canEdit={user.role === "admin"}
+    />
+  );
 }
 
 export default async function OfficePage({ params }: PageProps<"/[locale]/office">) {

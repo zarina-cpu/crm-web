@@ -120,7 +120,7 @@ test("админ добавляет и меняет сотрудника, нов
   await dialog.getByLabel(/^Имя/).fill("Рустам");
   await dialog.getByLabel(/^Фамилия/).fill("Олимов");
   await dialog.getByLabel(/^Должность/).fill("Верстальщик");
-  await dialog.getByLabel(/^Рабочее место/).selectOption({ label: "D-4" });
+  await dialog.getByLabel(/^Рабочее место/).selectOption({ label: "07" });
   await dialog.getByLabel(/^Логин/).fill(login);
   await dialog.getByLabel(/^Пароль для входа/).fill(password);
   await page.screenshot({ path: `${SHOTS}/admin-add-dialog.png` });
@@ -129,14 +129,14 @@ test("админ добавляет и меняет сотрудника, нов
   const created = page.getByRole("row", { name: /Рустам Олимов/ });
   await expect(created).toBeVisible();
   await expect(created).toContainText("Верстальщик");
-  await expect(created).toContainText("D-4");
+  await expect(created).toContainText("07");
   await expect(created).toContainText(login);
   await expect(page.getByText(`${before + 1} человек в команде`)).toBeVisible();
 
   // Нельзя занять чужое рабочее место и взять чужой логин.
   await page.getByRole("button", { name: "Добавить сотрудника" }).click();
   const second = page.getByRole("dialog");
-  await expect(second.getByLabel(/^Рабочее место/).locator("option", { hasText: "D-1" })).toBeDisabled();
+  await expect(second.getByLabel(/^Рабочее место/).locator("option", { hasText: "02" })).toBeDisabled();
   await second.getByLabel(/^Имя/).fill("Тест");
   await second.getByLabel(/^Фамилия/).fill("Дубль");
   await second.getByLabel(/^Должность/).fill("Тестер");
@@ -161,12 +161,12 @@ test("админ добавляет и меняет сотрудника, нов
   await edit.getByLabel(/^Имя/).fill("Рустем");
   await edit.getByLabel(/^Должность/).fill("Старший верстальщик");
   await edit.getByLabel(/^Логин/).fill(newLogin);
-  await edit.getByLabel(/^Рабочее место/).selectOption({ label: "D-5" });
+  await edit.getByLabel(/^Рабочее место/).selectOption({ label: "08" });
   await edit.getByRole("button", { name: "Сохранить" }).click();
   await expect(edit).toBeHidden();
   const row = page.getByRole("row", { name: /Рустем Олимов/ });
   await expect(row).toContainText("Старший верстальщик");
-  await expect(row).toContainText("D-5");
+  await expect(row).toContainText("08");
   await expect(row).toContainText(newLogin);
 
   // Изменение без смены логина (повторное сохранение того же сотрудника) тоже проходит.
@@ -196,7 +196,7 @@ test("админ добавляет и меняет сотрудника, нов
   await expect(page.getByText("Сотрудник", { exact: true }).first()).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Меню" }).getByRole("link", { name: "Карта" })).toHaveCount(0);
   await page.goto("/ru/office");
-  await expect(page.getByRole("button", { name: /D-5: Рустем Олимов/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^08: Рустем Олимов/ })).toBeVisible();
   await signOut(page);
 
   // Старый пароль не подходит после смены пароля админом.

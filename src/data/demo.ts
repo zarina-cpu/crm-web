@@ -29,23 +29,6 @@ export type DemoRequest = {
   due: string;
 };
 
-export type Workplace = {
-  code: string;
-  zone: DepartmentId;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-};
-
-export type Zone = {
-  id: DepartmentId | "meeting" | "kitchen";
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-};
-
 /** Люди для npm run db:seed: 1 админ и 5 сотрудников. Все вымышленные. */
 export type SeedPerson = {
   login: string;
@@ -68,7 +51,7 @@ export const seedPeople: SeedPerson[] = [
     lastName: "Юсупова",
     position: "Офис-менеджер",
     department: "pm",
-    workplace: "P-1",
+    workplace: "01",
     phone: phone(1),
   },
   {
@@ -78,7 +61,7 @@ export const seedPeople: SeedPerson[] = [
     lastName: "Каримов",
     position: "Frontend-разработчик",
     department: "dev",
-    workplace: "D-1",
+    workplace: "02",
     phone: phone(2),
   },
   {
@@ -88,7 +71,7 @@ export const seedPeople: SeedPerson[] = [
     lastName: "Азизова",
     position: "Дизайнер",
     department: "design",
-    workplace: "G-1",
+    workplace: "03",
     phone: phone(3),
   },
   {
@@ -98,7 +81,7 @@ export const seedPeople: SeedPerson[] = [
     lastName: "Рахимов",
     position: "Backend-разработчик",
     department: "dev",
-    workplace: "D-2",
+    workplace: "04",
     phone: phone(4),
   },
   {
@@ -108,7 +91,7 @@ export const seedPeople: SeedPerson[] = [
     lastName: "Ким",
     position: "UI/UX-дизайнер",
     department: "design",
-    workplace: "G-2",
+    workplace: "05",
     phone: phone(5),
   },
   {
@@ -118,7 +101,7 @@ export const seedPeople: SeedPerson[] = [
     lastName: "Набиев",
     position: "Мобильный разработчик",
     department: "dev",
-    workplace: "D-3",
+    workplace: "06",
     phone: phone(6),
   },
 ];
@@ -212,41 +195,6 @@ export const requests: DemoRequest[] = [
     assigneeLogin: "malika",
     due: "2026-12-10",
   },
-];
-
-/** Схема офиса 1000×600. */
-export const zones: Zone[] = [
-  { id: "dev", x: 30, y: 30, w: 450, h: 290 },
-  { id: "design", x: 510, y: 30, w: 460, h: 290 },
-  { id: "pm", x: 30, y: 350, w: 450, h: 220 },
-  { id: "meeting", x: 510, y: 350, w: 220, h: 220 },
-  { id: "kitchen", x: 760, y: 350, w: 210, h: 220 },
-];
-
-const desk = (code: string, zone: DepartmentId, x: number, y: number): Workplace => ({
-  code,
-  zone,
-  x,
-  y,
-  w: 110,
-  h: 70,
-});
-
-export const workplaces: Workplace[] = [
-  desk("D-1", "dev", 70, 90),
-  desk("D-2", "dev", 200, 90),
-  desk("D-3", "dev", 330, 90),
-  desk("D-4", "dev", 70, 210),
-  desk("D-5", "dev", 200, 210),
-  desk("D-6", "dev", 330, 210),
-  desk("G-1", "design", 550, 90),
-  desk("G-2", "design", 690, 90),
-  desk("G-3", "design", 830, 90),
-  desk("G-4", "design", 690, 210),
-  desk("P-1", "pm", 70, 400),
-  desk("P-2", "pm", 200, 400),
-  desk("P-3", "pm", 330, 400),
-  desk("P-4", "pm", 200, 485),
 ];
 
 export const departmentName: Record<DepartmentId, Localized> = {

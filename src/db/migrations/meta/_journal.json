@@ -15,6 +15,20 @@
       "when": 1797433064193,
       "tag": "0001_clean_shiver_man",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797433890827,
+      "tag": "0002_office_plan_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797433893248,
+      "tag": "0003_workplace_computer",
+      "breakpoints": true
     }
   ]
 }

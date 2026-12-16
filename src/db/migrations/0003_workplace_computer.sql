@@ -1,0 +1,1 @@
+ALTER TABLE "workplaces" ADD COLUMN "computer_code" text;
