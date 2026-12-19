@@ -62,7 +62,26 @@
     "empty": "Ochiq arizalar yoʻq",
     "notCheckedIn": "09:05 dan keyin belgilamaganlar",
     "beforeDeadline": "Belgilash vaqti hali tugamagan: roʻyxat 09:06 dan chiqadi.",
-    "everyoneChecked": "Barcha xodimlar oʻz vaqtida belgiladi"
+    "everyoneChecked": "Barcha xodimlar oʻz vaqtida belgiladi",
+    "miniMap": {
+      "title": "Hozir ofisda kim bor",
+      "autoRefresh": "Har 3 soniyada yangilanadi",
+      "connectionLost": "Aloqa yoʻq, qayta urinilmoqda…",
+      "noPlan": "Ofis rejasi hali yuklanmagan: uni “Ofis rejasi” sahifasida yuklang.",
+      "planAlt": "Ofis rejasi",
+      "empty": "Hozir ofisda hech kim yoʻq",
+      "workplace": "{code}-oʻrin",
+      "noWorkplace": "Ish joyi tayinlanmagan",
+      "now": "Hozir: {place}",
+      "atDesk": "oʻz joyida",
+      "hall": "umumiy zalda",
+      "lastMark": "Oxirgi belgi: {type}, {time}",
+      "late": "Bugun kechikdi",
+      "legend": "Belgilar",
+      "legendOnTime": "Oʻz vaqtida keldi",
+      "legendLate": "Kechikdi",
+      "legendOutside": "Ofisdan tashqaridagilar yoki ishda boʻlmaganlar xaritada koʻrsatilmaydi"
+    }
   },
   "attendance": {
     "title": "Belgilash",

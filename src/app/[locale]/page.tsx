@@ -5,10 +5,11 @@ import { StatusBadge } from "@/components/status-badge";
 import { Badge } from "@/components/ui/badge";
 import { CheckInCard } from "@/features/attendance/check-in-card";
 import { getTodayState, listNotCheckedIn } from "@/features/attendance/queries";
-import { lateOn, listEmployees, listRequests, officeToday } from "@/features/data/queries";
+import { getOfficePlan, lateOn, listEmployees, listRequests, officeToday } from "@/features/data/queries";
 import { geofenceEnforced } from "@/lib/geofence-mode";
 import { Link } from "@/i18n/navigation";
 import { Hero } from "@/features/home/hero";
+import { MiniOfficeMap } from "@/features/office-live/mini-office-map";
 import { StatCards } from "@/features/home/stat-cards";
 import { requireUser } from "@/lib/session";
 
@@ -24,12 +25,13 @@ async function Dashboard({
   const t = await getTranslations();
   const format = await getFormatter();
   const isAdmin = user.role === "admin";
-  const [people, late, open, mine, absent] = await Promise.all([
+  const [people, late, open, mine, absent, plan] = await Promise.all([
     listEmployees(),
     isAdmin ? lateOn(officeToday()) : Promise.resolve([]),
     listRequests(user, { openOnly: true }),
     user.employeeId ? getTodayState(user.employeeId) : Promise.resolve(null),
     isAdmin ? listNotCheckedIn() : Promise.resolve({ missing: [], deadlinePassed: false }),
+    isAdmin ? getOfficePlan() : Promise.resolve(null),
   ]);
   const count = (status: "in" | "out" | "off") => people.filter((e) => e.status === status).length;
 
@@ -67,6 +69,8 @@ async function Dashboard({
           { status: "off", label: t("home.offWork"), value: count("off") },
         ]}
       />
+
+      {isAdmin && <MiniOfficeMap image={plan} />}
 
       {isAdmin && (
         <section
