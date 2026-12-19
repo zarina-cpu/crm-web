@@ -86,7 +86,7 @@ async function main() {
     employeeIdByLogin[p.login] = result.id;
     await db
       .update(s.employees)
-      .set({ phone: p.phone, email: `${p.login}@example.com` })
+      .set({ phone: p.phone, email: `${p.login}@example.com`, tracked: p.login === "aziz" })
       .where(eq(s.employees.id, result.id));
   }
 

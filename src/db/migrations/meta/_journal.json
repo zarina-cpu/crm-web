@@ -36,6 +36,13 @@
       "when": 1797436035925,
       "tag": "0004_open_hellcat",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797693947774,
+      "tag": "0005_famous_impossible_man",
+      "breakpoints": true
     }
   ]
 }

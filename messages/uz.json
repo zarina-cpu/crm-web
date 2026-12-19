@@ -14,7 +14,8 @@
     "map": "Xarita",
     "reports": "Hisobotlar",
     "settings": "Sozlamalar",
-    "menu": "Menyu"
+    "menu": "Menyu",
+    "track": "Kuzatuv"
   },
   "status": {
     "off": "Ishda emas",
@@ -428,6 +429,51 @@
       "forbidden": "Huquq yetarli emas",
       "notFound": "Xodim topilmadi",
       "unknown": "Saqlab boʻlmadi, qaytadan urinib koʻring"
+    }
+  },
+  "tracking": {
+    "nav": "Kuzatuv",
+    "title": "Kuzatuv",
+    "subtitle": "Bitta xodim telefon geolokatsiyasi boʻyicha real vaqtda",
+    "whoTitle": "Kimni kuzatamiz",
+    "choose": "Xodim",
+    "follow": "Kuzatish",
+    "stop": "Toʻxtatish",
+    "started": "Kuzatuv yoqildi. Xodim uni oʻz telefonida ruxsat etishi kerak.",
+    "stopped": "Kuzatuv toʻxtatildi",
+    "nobody": "Hozir hech kim kuzatilmayapti. Xodimni tanlab, “Kuzatish” tugmasini bosing.",
+    "live": "Har 3 soniyada yangilanadi",
+    "connectionLost": "Aloqa yoʻq, qayta urinilmoqda…",
+    "phase": {
+      "not_started": "Ish kuni hali boshlanmagan: xodim “Keldim” tugmasini bosganda kuzatuv boshlanadi.",
+      "waiting_consent": "Xodim roziligi kutilmoqda: u telefonida “Ruxsat berish” tugmasini bosishi kerak.",
+      "active": "Kuzatuv ketmoqda.",
+      "ended": "Ish kuni tugadi, kuzatuv toʻxtatildi."
+    },
+    "cameAt": "{time} da keldi",
+    "endedAt": "{time} da ishni tugatdi",
+    "lastPoint": "Oxirgi nuqta {time} da (kun davomida nuqtalar: {count})",
+    "followMap": "Xodimni xarita markazida ushlab turish",
+    "browserNote": "Brauzer joylashuvni sahifa telefon ekranida ochiq boʻlganda uzatadi. Fonda ishlashi uchun ilova kerak.",
+    "errors": {
+      "forbidden": "Ruxsat yoʻq",
+      "invalid": "Notoʻgʻri maʼlumot",
+      "notFound": "Xodim topilmadi",
+      "unknown": "Saqlab boʻlmadi, qayta urinib koʻring"
+    },
+    "phone": {
+      "region": "Joylashuvni kuzatish",
+      "askTitle": "Joylashuvimni uzatishga ruxsat berasizmi?",
+      "askText": "Administrator kuzatuvni yoqdi. Joylashuv kelganingizdan “Ishni tugatish” gacha, ofisda ham uzatiladi. Istalgan vaqtda oʻchirishingiz mumkin.",
+      "onTitle": "Kuzatuv yoqilgan",
+      "onText": "Joylashuvingiz “Ishni tugatish” gacha uzatiladi. Bu sahifani ochiq tutib turing.",
+      "allow": "Ruxsat berish",
+      "notNow": "Hozir emas",
+      "turnOff": "Oʻchirish",
+      "reopen": "Kuzatuv: ruxsat berish",
+      "denied": "Geolokatsiyaga ruxsat yoʻq: brauzer sozlamalarida ruxsat bering.",
+      "unavailable": "Joylashuvni aniqlab boʻlmadi. GPS va internetni tekshiring.",
+      "error": "Javobni saqlab boʻlmadi, qayta urinib koʻring"
     }
   }
 }

@@ -11,6 +11,7 @@ import {
   Settings,
   Users,
   Briefcase,
+  Crosshair,
 } from "lucide-react";
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -32,6 +33,7 @@ const NAV = [
   { href: "/requests", key: "requests", icon: ClipboardList, adminOnly: false },
   { href: "/office", key: "office", icon: Building2, adminOnly: false },
   { href: "/map", key: "map", icon: Map, adminOnly: true },
+  { href: "/track", key: "track", icon: Crosshair, adminOnly: true },
   { href: "/reports", key: "reports", icon: FileSpreadsheet, adminOnly: true },
   { href: "/settings", key: "settings", icon: Settings, adminOnly: true },
 ] as const;

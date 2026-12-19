@@ -17,6 +17,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 
 export const roleEnum = pgEnum("role", ["admin", "employee"]);
 export const localeEnum = pgEnum("locale", ["ru", "uz"]);
@@ -76,22 +77,34 @@ export const officeZones = pgTable("office_zones", {
   h: real("h").notNull(),
 });
 
-export const employees = pgTable("employees", {
-  id: id(),
-  firstName: text("first_name").notNull(),
-  lastName: text("last_name").notNull(),
-  position: text("position").notNull(),
-  departmentId: uuid("department_id").references(() => departments.id),
-  phone: text("phone"),
-  email: text("email"),
-  photoUrl: text("photo_url"),
-  workplaceId: uuid("workplace_id").references(() => workplaces.id, { onDelete: "set null" }),
-  status: statusEnum("status").notNull().default("off"),
-  statusReason: exitReasonEnum("status_reason"),
-  statusChangedAt: timestamp("status_changed_at", { withTimezone: true }),
-  hiredAt: date("hired_at"),
-  isActive: boolean("is_active").notNull().default(true),
-});
+export const employees = pgTable(
+  "employees",
+  {
+    id: id(),
+    firstName: text("first_name").notNull(),
+    lastName: text("last_name").notNull(),
+    position: text("position").notNull(),
+    departmentId: uuid("department_id").references(() => departments.id),
+    phone: text("phone"),
+    email: text("email"),
+    photoUrl: text("photo_url"),
+    workplaceId: uuid("workplace_id").references(() => workplaces.id, { onDelete: "set null" }),
+    status: statusEnum("status").notNull().default("off"),
+    statusReason: exitReasonEnum("status_reason"),
+    statusChangedAt: timestamp("status_changed_at", { withTimezone: true }),
+    hiredAt: date("hired_at"),
+    isActive: boolean("is_active").notNull().default(true),
+    /** За этим сотрудником админ следит в реальном времени по геопозиции телефона (не больше одного). */
+    tracked: boolean("tracked").notNull().default(false),
+    /** Когда сотрудник сам разрешил слежение; пусто — слежение не работает. */
+    trackingConsentAt: timestamp("tracking_consent_at", { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex("employees_one_tracked_idx")
+      .on(t.tracked)
+      .where(sql`${t.tracked}`),
+  ],
+);
 
 /* ───────────── Вход в систему (таблицы Better Auth) ─────────────
  * Пароль хранится только в виде хеша (scrypt) в account.password — открытым текстом никогда.

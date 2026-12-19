@@ -8,6 +8,8 @@ import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/site-header";
 import { CheckInBanner } from "@/features/attendance/check-in-card";
 import { getTodayState } from "@/features/attendance/queries";
+import { PhoneTracker } from "@/features/tracking/phone-tracker";
+import { getTrackingForEmployee } from "@/features/tracking/service";
 import { geofenceEnforced } from "@/lib/geofence-mode";
 import { getCurrentUser } from "@/lib/session";
 import { routing } from "@/i18n/routing";
@@ -43,6 +45,15 @@ async function CheckInReminder() {
   return <CheckInBanner workplace={state.workplace} geofence={geofenceEnforced()} />;
 }
 
+/** Слежение с телефона: только отслеживаемому сотруднику и только пока рабочий день открыт. */
+async function TrackingGate() {
+  const user = await getCurrentUser();
+  if (!user?.employeeId) return null;
+  const t = await getTrackingForEmployee(user.employeeId);
+  if (!t?.tracked || !t.dayOpen) return null;
+  return <PhoneTracker consent={t.consent} />;
+}
+
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -59,6 +70,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             </Suspense>
             <Suspense fallback={null}>
               <CheckInReminder />
+            </Suspense>
+            <Suspense fallback={null}>
+              <TrackingGate />
             </Suspense>
             <main className="flex-1">{children}</main>
             <footer className="text-muted-foreground py-6 text-center text-xs">{t("demo")}</footer>

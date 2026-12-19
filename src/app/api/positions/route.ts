@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
-import { listLivePositions, storePosition } from "@/features/positions/service";
+import { isTrackingActive, listLivePositions, storePosition } from "@/features/positions/service";
 import { ingestSchema } from "@/features/positions/schema";
 import { getCurrentUser } from "@/lib/session";
 
@@ -40,7 +40,9 @@ export async function POST(request: Request) {
     if (result === "stored") stored++;
     else discarded++;
   }
-  return json({ stored, discarded });
+  // Телефону: надо ли дальше слать положение (слежение включено, согласие есть, день открыт).
+  if (byKey) return json({ stored, discarded });
+  return json({ stored, discarded, tracking: await isTrackingActive(user!.employeeId!) });
 }
 
 /** Свежие положения. Админ видит офис и город, сотрудник — только план офиса. */
