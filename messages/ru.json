@@ -303,13 +303,25 @@
     "liveDot": "Сейчас: {name}"
   },
   "map": {
-    "title": "Карта",
-    "subtitle": "Где сейчас сотрудники вне офиса",
+    "title": "Карта города",
+    "subtitle": "Офис, заявки и сотрудники вне офиса",
     "office": "Офис",
     "loading": "Загружаем карту…",
     "attribution": "Карта: OpenFreeMap, данные © OpenStreetMap",
     "empty": "Сейчас никого нет вне офиса",
-    "live": "Обновляется каждые 3 секунды"
+    "live": "Обновляется каждые 3 секунды",
+    "requestTitle": "Заявка №{number}",
+    "requestAssignee": "Исполнитель: {name}",
+    "requestNoAssignee": "Исполнитель не назначен",
+    "requestDue": "Срок: {time}",
+    "reasonLabel": "Причина: {reason}",
+    "leftAt": "Вышел в {time}",
+    "lastKnown": "последнее известное положение",
+    "legend": "Обозначения",
+    "legendRequests": "Заявки с адресом: {count}",
+    "legendOut": "Вне офиса: {count}",
+    "withoutPosition": "Положение пока неизвестно у: {count}",
+    "connectionLost": "Нет связи, пробуем снова…"
   },
   "reports": {
     "title": "Отчёты",

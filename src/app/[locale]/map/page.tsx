@@ -1,31 +1,18 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { PageShell } from "@/components/page-shell";
-import { latestOutLocations } from "@/features/data/queries";
 import { CityMapLoader } from "@/features/map/city-map-loader";
 import { requireAdmin } from "@/lib/session";
 
 async function Content({ locale }: { locale: string }) {
   await requireAdmin(locale);
   const t = await getTranslations("map");
-  const points = await latestOutLocations();
-  const markers = points.map((p) => ({
-    id: p.employeeId,
-    name: `${p.firstName} ${p.lastName}`,
-    reason: p.reason,
-    lat: p.lat,
-    lng: p.lng,
-    at: p.at,
-  }));
   return (
     <>
       <div className="glass rounded-3xl p-2">
-        <CityMapLoader markers={markers} />
+        <CityMapLoader />
       </div>
-      <p className="text-muted-foreground mt-2 text-xs">
-        {markers.length === 0 && `${t("empty")} · `}
-        {t("attribution")}
-      </p>
+      <p className="text-muted-foreground mt-2 text-xs">{t("attribution")}</p>
     </>
   );
 }

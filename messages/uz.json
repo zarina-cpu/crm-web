@@ -303,13 +303,25 @@
     "liveDot": "Hozir: {name}"
   },
   "map": {
-    "title": "Xarita",
-    "subtitle": "Ofisdan tashqaridagi xodimlar hozir qayerda",
+    "title": "Shahar xaritasi",
+    "subtitle": "Ofis, buyurtmalar va ofisdan tashqaridagi xodimlar",
     "office": "Ofis",
     "loading": "Xarita yuklanmoqda…",
     "attribution": "Xarita: OpenFreeMap, maʼlumotlar © OpenStreetMap",
     "empty": "Hozir ofisdan tashqarida hech kim yoʻq",
-    "live": "Har 3 soniyada yangilanadi"
+    "live": "Har 3 soniyada yangilanadi",
+    "requestTitle": "№{number}-buyurtma",
+    "requestAssignee": "Ijrochi: {name}",
+    "requestNoAssignee": "Ijrochi tayinlanmagan",
+    "requestDue": "Muddat: {time}",
+    "reasonLabel": "Sabab: {reason}",
+    "leftAt": "{time} da chiqdi",
+    "lastKnown": "oxirgi maʼlum joylashuv",
+    "legend": "Belgilar",
+    "legendRequests": "Manzilli buyurtmalar: {count}",
+    "legendOut": "Ofisdan tashqarida: {count}",
+    "withoutPosition": "Joylashuvi hali nomaʼlum: {count}",
+    "connectionLost": "Aloqa yoʻq, qayta urinilmoqda…"
   },
   "reports": {
     "title": "Hisobotlar",
